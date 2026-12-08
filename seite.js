@@ -8,7 +8,7 @@
       chips.forEach(function(c){ c.setAttribute("aria-pressed", String(c.dataset.f === f)); });
       var n = 0;
       grid.querySelectorAll(".card").forEach(function(k){
-        var an = f === "Alle" || k.dataset.thema === f;
+        var an = f === "Alle" || (k.dataset.thema || "").split("|").indexOf(f) >= 0;
         k.hidden = !an; if (an) n++;
       });
       if (empty) empty.hidden = n > 0;
