@@ -6,7 +6,6 @@ const auszeit = {
       "ort": "Thailand",
       "ort_lang": "Rawai im Süden von Phuket, Thailand.",
       "naechte": "7 Nächte",
-      "gruppe": "max. 12 Gäste",
       "preis": "1.790 €",
       "gastgeber": [
         "ron",
@@ -100,7 +99,6 @@ const auszeit = {
       "ort": "Bali",
       "ort_lang": "Rund um Canggu auf Bali. Die Unterkunft für Oktober 2027 ist angefragt.",
       "naechte": "7 Nächte",
-      "gruppe": "max. 20 Gäste",
       "preis": "1.390 €",
       "gastgeber": [
         "ron",
@@ -196,7 +194,6 @@ const auszeit = {
       "ort": "Mallorca",
       "ort_lang": "Im ruhigen Hinterland von Mallorca, zwischen Olivenbäumen und Feldern. Das Haus nennen wir dir mit Termin und Preis.",
       "naechte": "7 Nächte geplant",
-      "gruppe": "max. 14 Gäste",
       "preis": "folgt",
       "gastgeber": [
         "ron",
@@ -228,7 +225,7 @@ const auszeit = {
         [
           "Tag 4",
           "Markt und Küche",
-          "Auf den Wochenmarkt in Sineu, in kleinen Gruppen mit Einkaufsliste",
+          "Mit Einkaufsliste auf den Wochenmarkt in Sineu",
           "Wir kochen mit dem, was wir gekauft haben. Teller-Lektion: Blutzucker und Sättigung. Abends ruhiges Yoga"
         ],
         [
@@ -287,7 +284,6 @@ const auszeit = {
       "ort": "Ungarn",
       "ort_lang": "Geplant ist ein Thermalhotel in Hévíz im Westen Ungarns, wenige Kilometer vom Plattensee entfernt. Im warmen Thermalsee von Hévíz kann man auch im Winter baden.",
       "naechte": "7 Nächte",
-      "gruppe": "max. 15 Gäste",
       "preis": "folgt",
       "gastgeber": [
         "ron"
@@ -311,7 +307,6 @@ const auszeit = {
       "ort": "Toskana",
       "ort_lang": "Ein Landhaus in den Hügeln zwischen Siena und Cortona, mit großer Küche, Olivenhain und langer Tafel unter freiem Himmel.",
       "naechte": "5 Nächte",
-      "gruppe": "max. 12 Gäste",
       "preis": "1.590 €",
       "gastgeber": [
         "simone",
@@ -387,7 +382,6 @@ const auszeit = {
       "ort": "La Gomera",
       "ort_lang": "Ein kleines Haus oberhalb des Valle Gran Rey. Wenig Ablenkung, viel Weite, Wanderwege direkt vor der Tür.",
       "naechte": "7 Nächte",
-      "gruppe": "max. 10 Gäste",
       "preis": "1.790 €",
       "gastgeber": [
         "tatjana",
@@ -474,7 +468,6 @@ const auszeit = {
       "ort": "Algarve",
       "ort_lang": "Ein ruhiges Haus an der Westküste der Algarve, wenige Minuten zu Fuß bis zu den Klippen.",
       "naechte": "7 Nächte",
-      "gruppe": "max. 14 Frauen",
       "preis": "1.790 €",
       "gastgeber": [
         "delia",
@@ -563,7 +556,6 @@ const auszeit = {
       "ort": "Südtirol",
       "ort_lang": "Ein Hotel bei Meran. Markt, Bauernhof und Supermarkt liegen nah beieinander, die Etiketten sind auf Deutsch.",
       "naechte": "5 Nächte",
-      "gruppe": "max. 16 Gäste",
       "preis": "1.590 €",
       "gastgeber": [
         "volker",
@@ -637,7 +629,6 @@ const auszeit = {
       "ort": "Allgäu",
       "ort_lang": "Ein ruhiges Hotel in den Bergen, mit dunklen Zimmern und ohne Durchgangsstraße.",
       "naechte": "5 Nächte",
-      "gruppe": "max. 12 Gäste",
       "preis": "1.590 €",
       "gastgeber": [
         "samia",
@@ -715,7 +706,6 @@ const auszeit = {
       "ort": "Algarve oder Bali",
       "ort_lang": "Ein Ort am Meer, mit offenem Yogaraum.",
       "naechte": "7 Nächte",
-      "gruppe": "max. 16 Gäste",
       "preis": "1.790 €",
       "gastgeber": [
         "stefan",
@@ -738,7 +728,6 @@ const auszeit = {
       "ort": "Sardinien",
       "ort_lang": "Ein Dorf im Inneren der Insel.",
       "naechte": "7 Nächte",
-      "gruppe": "max. 14 Gäste",
       "preis": "1.790 €",
       "gastgeber": [
         "delia",
@@ -762,7 +751,6 @@ const auszeit = {
       "ort": "Mallorca oder Allgäu",
       "ort_lang": "Ein ruhiges Haus mit Wanderwegen.",
       "naechte": "7 Nächte",
-      "gruppe": "max. 12 Gäste",
       "preis": "1.790 €",
       "gastgeber": [
         "volker",
@@ -850,11 +838,7 @@ const auszeit = {
     ],
     [
       "Kann ich allein kommen?",
-      "Ja, die meisten kommen allein. In einer kleinen Gruppe kennst du am Ende jeden beim Namen."
-    ],
-    [
-      "Wie groß sind die Gruppen?",
-      "Je nach Reise höchstens zehn bis zwanzig Gäste. Die Obergrenze steht bei jeder Reise."
+      "Ja, die meisten kommen allein."
     ],
     [
       "Wie komme ich hin?",

@@ -161,7 +161,7 @@ function tripPage(id,n){
     ${featured.includes(id)?`<button class="watch" data-film="${media}">${play}Film ansehen</button>`:''}</div>
     <div class="intro">${subhead(country[id]||'In Planung',title)}
       ${timing||`<div class="tripdate">${date(t,n)}</div>`}
-      <div class="shortfacts">${t.naechte} · ${t.gruppe}</div>
+      <div class="shortfacts">${t.naechte}</div>
       <p>${desc}</p>
       ${note}
       <div class="tripButtons"><a class="btn solid" href="#anfrage/${id}/${n}">${tentative(id,n)?'Unverbindlich vormerken':'Reise anfragen'} ${jump}</a>
@@ -194,7 +194,7 @@ function people(){
 function hotels(){
   inside.innerHTML=`<div class="page hotel">${subhead('Für Hotels','Eine Auszeit <em>in Ihrem Haus.</em>')}
     <img src="bilder/mallorca-tafel.jpg" alt="Gemeinsame Tafel im Olivenhain">
-    <p>Ron Perduss und sein Team gestalten mit Ihnen ein Retreat für zwölf bis zwanzig Gäste. In vier, fünf oder sieben Tagen verbinden wir Bewegung, Ernährung, mentale Gesundheit und medizinisches Wissen.</p>
+    <p>Ron Perduss und sein Team gestalten mit Ihnen ein Retreat für Ihre Gäste. In vier, fünf oder sieben Tagen verbinden wir Bewegung, Ernährung, mentale Gesundheit und medizinisches Wissen.</p>
     <h3>Ihre Gäste oder unsere Gruppe?</h3>
     <p>Sie können das Programm zusammen mit Ihren Zimmern anbieten. Oder wir bringen unsere Gruppe mit, die ihr Zimmer direkt bei Ihnen bucht.</p>
     <h3>Was wir brauchen</h3>
