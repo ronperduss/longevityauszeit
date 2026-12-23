@@ -533,3 +533,20 @@ body.standalone{background:var(--paper)}
 }
 
 #villaJump{color:var(--copper);font-size:15px;padding:5px 0 2px}
+
+/* Vorschau auf die Septemberwoche in Mecklenburg-Vorpommern */
+.nordkarte{display:grid;grid-template-columns:42% 1fr;align-items:stretch;margin-top:clamp(28px,3vw,52px);border-radius:17px;overflow:hidden;background:var(--tint)}
+.nordkarte img{min-height:100%;object-position:center 65%}
+.nordkarte>div{padding:clamp(30px,3.8vw,68px)}
+.nordkarte h3{font-size:clamp(40px,3.65vw,66px);margin-bottom:13px}
+.nordkarte .nordmehr{display:flex;gap:14px;align-items:center;margin-top:24px;font-size:15px;font-weight:640}
+.nordkarte:hover .nordmehr{text-decoration:underline;text-underline-offset:.28em}
+.nordkarte .label{letter-spacing:.11em}
+@media(max-width:760px){
+  .nordkarte{grid-template-columns:100%}
+  .nordkarte img{height:46vw;min-height:0}
+  .nordkarte>div{padding:26px 21px}
+  .nordkarte .label{font-size:10px;gap:9px}
+  .nordkarte .label:before{width:16px}
+  .nordkarte h3{font-size:clamp(30px,8.3vw,44px)}
+}

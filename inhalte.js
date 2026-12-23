@@ -1,5 +1,16 @@
 const auszeit = {
   "reisen": {
+    "adhs": {
+      "ziel": "ADHS – und jetzt?",
+      "ort": "Mecklenburg-Vorpommern",
+      "naechte": "6 Nächte",
+      "preis": "folgt",
+      "termine": [
+        "12. bis 18. September 2027"
+      ],
+      "grob": true,
+      "seite": "spaetsommer.html"
+    },
     "thailand": {
       "titel": "Thailand im Mai",
       "unter": "Yoga, Thai-Kochkurs und Zeit für dich in Rawai auf Phuket",

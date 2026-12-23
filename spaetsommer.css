@@ -1,0 +1,84 @@
+.norden{background:var(--paper);--luft:clamp(54px,7vw,115px);--raum:clamp(32px,5vw,86px);overflow-wrap:break-word}
+.norden p{max-width:60ch}
+.norden p+p{margin-top:1em}
+.norden h2{font-size:clamp(40px,4.4vw,78px);line-height:1.04}
+.norden h2+p{margin-top:22px}
+.norden h3{font-size:clamp(30px,2.6vw,48px);line-height:1.08;margin-bottom:12px}
+.norden .label,.nordwoche time{letter-spacing:.13em;font-size:clamp(11px,.88vw,14px)}
+.nordkopf,.nordlinks,.nordfuss{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.nordkopf{padding-block:21px;border-bottom:1px solid var(--fine);font-size:15px;font-weight:600}
+.nordkopf :focus-visible{outline-color:var(--copper)}
+.nordkopf a:hover,.nordlinks a:last-child:hover,.nordwoche a:hover{color:var(--copper)}
+.nordstart,.nordpaar,.nordtakt,.nordwoche,.nordende{display:grid;grid-template-columns:41fr 59fr;gap:var(--raum)}
+.nordstart{padding-block:calc(var(--luft)*.58) var(--luft);align-items:stretch}
+.nordstart>div{align-self:center;padding-block:20px}
+.nordstart h1{font-size:clamp(73px,7.8vw,142px);line-height:.96;margin:35px 0 24px}
+.nordstart h1 em,.nordteam em,.nordwoche em,.nordende em{color:var(--copper)}
+.nordstart h1+p{font:410 clamp(24px,2.02vw,36px)/1.22 var(--serif);letter-spacing:-.02em}
+.norddatum{font-size:.92em;margin-top:24px;padding-top:18px;border-top:1px solid var(--fine)}
+.nordlinks{margin-top:25px;justify-content:start;gap:16px 27px;font-size:15px;font-weight:600}
+.nordlinks a:last-child,.nordwoche a,.nordkontakt a:not(.btn),.norden details a{text-decoration:underline;text-underline-offset:.25em}
+.nordstart figure{position:relative;display:grid;grid-template-rows:1fr auto;gap:12px}
+.nordstart img{position:absolute;inset:0;grid-row:1;border-radius:20px;object-position:56% 50%}
+.nordstart figcaption{grid-row:2;color:var(--muted);font-size:13px;line-height:1.45}
+.nordidee{background:var(--tint);padding-block:calc(.8 * var(--luft))}
+.nordteam,.nordwoche,.nordkontakt{padding-block:var(--luft)}
+.nordteam h2+p{max-width:68ch}
+.nordvier{display:grid;grid-template-columns:1fr 1fr;gap:36px 7vw;margin-top:48px}
+.nordvier div{border-top:1px solid var(--fine);padding-top:27px}
+.nordtakt{grid-template-columns:46fr 54fr;background:var(--deep);color:var(--paper)}
+.nordtakt>div{padding:calc(.74 * var(--luft)) var(--edge) calc(.74 * var(--luft)) 0}
+.nordtakt .label,.nordkontakt .label,.nordtakt dt{color:var(--gold)}
+.nordtakt dl{margin:30px 0;display:grid;grid-template-columns:auto 1fr;font-size:.94em}
+.nordtakt dt,.nordtakt dd{padding-block:10px;border-top:1px solid #ffffff3d}
+.nordtakt dt{font-variant-numeric:tabular-nums;font-weight:600;padding-right:24px}
+.nordtakt img{height:100%;min-height:0;object-position:62% 55%}
+.nordwoche>div{position:sticky;top:7vh;align-self:start}
+.nordwoche>div p:not(.label){max-width:34ch}
+.nordwoche a{display:inline-block;margin-top:20px;font-size:16px;font-weight:610}
+.nordwoche ol{margin:0;padding:0;list-style:none}
+.nordwoche li+li{border-top:1px solid var(--fine);margin-top:34px;padding-top:34px}
+.nordwoche time{display:block;color:var(--copper);text-transform:uppercase;font-weight:650;margin-bottom:11px}
+.nordende{grid-template-columns:53fr 47fr;align-items:center;padding-bottom:var(--luft)}
+.nordende img{height:auto;min-height:320px;border-radius:18px}
+.nordkontakt{background:var(--ink);color:var(--paper)}
+.nordkontakt .btn{margin:24px 0;background:var(--gold);color:var(--ink)}
+.nordkontakt .btn:hover{background:var(--paper)}
+.nordkontakt a+p,.nordkontakt p+p{font-size:.9em}
+.nordkontakt :focus-visible{outline-color:var(--gold)}
+.norden footer{padding-block:36px}
+.nordfuss a:first-child{margin-right:auto}
+.norden details{font-size:14px;border-top:1px solid #ffffff52;margin-top:25px;padding-top:22px}
+.norden details p{margin-top:12px;max-width:none}
+@media(max-width:980px){
+  .nordstart{grid-template-columns:1fr 1fr}
+  .nordstart h1{font-size:7.6vw}
+  .nordstart .btn{padding-inline:19px}
+  .nordtakt{grid-template-columns:38fr 62fr}
+}
+@media(max-width:760px){
+  .nordkopf{font-size:13px;padding-block:15px;gap:8px}
+  .nordstart,.nordpaar,.nordtakt,.nordwoche,.nordende,.nordvier{grid-template-columns:100%;gap:26px}
+  .nordstart{padding-block:20px 46px;gap:20px}
+  .nordstart figure{grid-row:1;display:block}
+  .nordstart img{position:static;height:clamp(172px,53vw,340px);object-position:center 55%;border-radius:13px}
+  .nordstart figcaption{font-size:11.5px;margin-top:7px}
+  .nordstart>div{padding:0}
+  .nordstart h1{font-size:clamp(54px,14.6vw,86px);margin:18px 0 17px}
+  .nordstart h1+p{font-size:23px}
+  .norden .label{margin-bottom:13px;gap:9px;letter-spacing:.1em}
+  .norden .label:before{width:23px}
+  .nordlinks{gap:15px;font-size:14px}
+  .nordlinks .btn{font-size:14px;padding:12px 17px;min-height:48px}
+  .nordvier{margin-top:28px}
+  .nordtakt img{height:54vw;object-position:center 68%}
+  .nordtakt>div{padding:10px var(--gutter) 42px}
+  .nordwoche>div{position:static}
+  .nordwoche>div p:not(.label){max-width:none}
+  .nordwoche ol{border-top:1px solid var(--fine);padding-top:27px}
+  .nordende img{min-height:0}
+  .nordfuss{justify-content:start;font-size:14px;gap:10px 15px}
+  .nordfuss a:first-child{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nordtakt dd{white-space:normal}

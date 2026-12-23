@@ -5,6 +5,7 @@ const icon=(name,dir='')=>'<svg aria-hidden="true" class="ic '+dir+'"><use href=
 const right=icon('arrow'),jump=icon('jump'),play='<span class="round">'+icon('play')+'</span>';
 const fwd='<span class="round">'+jump+'</span>';
 const pics={
+  adhs:['ostsee-gras','Dünengras vor der Ostsee','Mecklenburg-Vorpommern · Geplantes Retreat für Erwachsene mit ADHS.'],
   thailand:['thailand-big-buddha','Ein Morgen auf Phuket','Yoga in Rawai und ein gemeinsamer Thai-Kochkurs am Sonntag.'],
   mallorca:['bewegung-mallorca-deia','Im Hinterland von Mallorca','Wandern, auf dem Markt einkaufen und unter Olivenbäumen essen.'],
   bali:['reisfelder','Reisterrassen auf Bali','Wasserzeremonie, Yoga und ein Vormittag in der Rescue Kitchen.'],
@@ -19,14 +20,15 @@ const pics={
   fasten:['fasten-tee','Tee in den Bergen','Eine Woche begleitet fasten.']
 };
 const featured=['thailand','mallorca','bali'];
-const order=[...featured,'kueche','ungarn','neustart','mitte','essen','schlaf','atem','sardinien','fasten'];
+const order=[...featured,'adhs','kueche','ungarn','neustart','mitte','essen','schlaf','atem','sardinien','fasten'];
+const tripURL=(id,n)=>reisen[id].seite||'#reise/'+id+'/'+n;
 const date=(t,i=0)=>t.termine[i].replace(' bis ','–');
 const cost=(t,n=0)=>t.preis==='folgt'||(n&&['Phuket','Bali'].includes(t.ziel))?'Preis folgt':'Programm '+t.preis;
 function card(id,n=0){
   const t=reisen[id],[img,alt,copy]=id==='thailand'&&n===0
     ? ['mangosteen/pool','Pool und Palmen im Mangosteen mit Blick über Rawai','Unser Longevity-Programm auf Phuket. Geplanter Ort ist das Mangosteen in Rawai.']
     : pics[id];
-  return `<a class="trip" href="#reise/${id}/${n}">
+  return `<a class="trip" href="${tripURL(id,n)}">
     <div class="print"><img src="bilder/${img}.jpg" loading="lazy" alt="${alt}"><span>${date(t,n)}</span></div>
     <div class="cardline"><h3>${t.ziel}</h3>${fwd}</div>
     <p>${copy}</p><div class="meta"><span>${t.naechte}</span><strong>${cost(t,n)}</strong></div>
@@ -77,8 +79,8 @@ const wishes={
   bewegen:['Mehr Bewegung im Alltag',{mallorca:'Eine Yogafolge für den Morgen und ein Training ohne Studio.',bali:'Zwei Fitness-Checks und ein persönlicher Plan zum Weiterüben.',thailand:'Vier Yogamorgen und ein eigener Plan für die nächsten 30 Tage.',atem:'Eine eigene Übungsfolge mit Yoga und Atemtechniken.'}],
   essen:['Neue Ideen für meine Küche',{kueche:'Ein Rezeptheft mit den Gerichten, die du selbst gekocht hast.',mallorca:'Auf dem Markt einkaufen und das Gemüse direkt in der Finca zubereiten.',thailand:'Thai-Kochkurs am Sonntag und Rezepte zum Mitnehmen.',essen:'Ein Wochenplan mit Einkaufsliste und ein genauer Blick aufs Etikett.',sardinien:'Mit den Menschen im Dorf kochen und Rezepte mitnehmen.'}],
   ruhe:['Besser schlafen und abschalten',{schlaf:'Eine Abendroutine und Ideen für dein Schlafzimmer.',ungarn:'Eine ruhige Woche mit Thermalwasser in Hévíz.',atem:'Zwei Yoga-Einheiten am Tag, Atem und Meditation.',thailand:'Meditation am Morgen und ein ganzer freier Tag für dich.'}],
-  anfang:['Klarheit für den nächsten Schritt',{neustart:'Ein persönliches Gespräch und drei erste Schritte für die nächsten 90 Tage.',mitte:'Wechseljahre, Krafttraining und Zeit für deine Fragen.',bali:'Einzelgespräche und ein konkreter Plan für zu Hause.'}],
-  wissen:['Meine Gesundheit besser verstehen',{mitte:'Eine Woche rund um Wechseljahre, Knochen, Muskeln und Schlaf.',schlaf:'Lerne deine innere Uhr kennen und entwickle deine Abendroutine.',thailand:'Vorträge zu Ernährung und Medizin und ein Begleitheft für zu Hause.',essen:'Finde heraus, was in deiner Einkaufstasche landet.'}]
+  anfang:['Klarheit für den nächsten Schritt',{adhs:'Mit ADHS im Alltag umgehen und einen konkreten ersten Schritt ausprobieren.',neustart:'Ein persönliches Gespräch und drei erste Schritte für die nächsten 90 Tage.',mitte:'Wechseljahre, Krafttraining und Zeit für deine Fragen.',bali:'Einzelgespräche und ein konkreter Plan für zu Hause.'}],
+  wissen:['Meine Gesundheit besser verstehen',{adhs:'ADHS im Erwachsenenalter verstehen und Fragen anonym stellen.',mitte:'Eine Woche rund um Wechseljahre, Knochen, Muskeln und Schlaf.',schlaf:'Lerne deine innere Uhr kennen und entwickle deine Abendroutine.',thailand:'Vorträge zu Ernährung und Medizin und ein Begleitheft für zu Hause.',essen:'Finde heraus, was in deiner Einkaufstasche landet.'}]
 };
 one('#wishes').innerHTML=Object.entries(wishes).map(([id,[label]])=>`<a href="#katalog/${id}">${label}${right}</a>`).join('');
 const fold=(title,text,cl='')=>`<details class="${cl}"><summary>${title}${icon('plus')}</summary>${text}</details>`;
@@ -130,20 +132,20 @@ function buildCatalog(key,year){
     one('#results').textContent=matches.length===1?'Eine passende Reise':matches.length+' Reisen'+(focus?' für deinen Wunsch':'');
     one('.choices').innerHTML=matches.map(([id,n])=>{
       const t=reisen[id];
-      return `<a class="choice" href="#reise/${id}/${n}"><img src="bilder/${pics[id][0]}.jpg" alt=""><div><small>${date(t,n)}${!y.value&&t.termine.length>1?' · weiterer Termin 2028':''}</small><h3>${t.ziel}</h3><p>${focus?focus[id]:pics[id][2]}</p><strong>${cost(t,n)} · ${t.naechte}</strong></div>${fwd}</a>`;
+      return `<a class="choice" href="${tripURL(id,n)}"><img src="bilder/${pics[id][0]}.jpg" alt=""><div><small>${date(t,n)}${!y.value&&t.termine.length>1?' · weiterer Termin 2028':''}</small><h3>${t.ziel}</h3><p>${focus?focus[id]:pics[id][2]}</p><strong>${cost(t,n)} · ${t.naechte}</strong></div>${fwd}</a>`;
     }).join('')||'<div class="none"><p>Zu diesem Wunsch ist für das gewählte Jahr keine Reise geplant.</p><button class="textlink" id="resetYear">Andere Jahre zeigen '+right+'</button></div>';
     if(one('#resetYear'))one('#resetYear').onclick=()=>{y.value='';filter(true);y.focus()};
     if(update)setRoute('#katalog/'+wish.value+'/'+y.value);
   }
   wish.onchange=y.onchange=()=>filter(true);filter(false);
 }
-const timeline=[['mallorca',0],['thailand',0],['bali',0],['kueche',0],['ungarn',0],['neustart',0],['mitte',0],['thailand',1],['essen',0],['bali',1],['kueche',1],['schlaf',0],['fasten',0],['atem',0],['sardinien',0]];
+const timeline=[['mallorca',0],['thailand',0],['adhs',0],['bali',0],['kueche',0],['ungarn',0],['neustart',0],['mitte',0],['thailand',1],['essen',0],['bali',1],['kueche',1],['schlaf',0],['fasten',0],['atem',0],['sardinien',0]];
 const tentative=(id,n)=>Boolean(reisen[id].grob||reisen[id].spaeter||(id==='thailand'&&Number(n)>0));
 function calendar(){
   inside.innerHTML=`<div class="page calendar">${subhead('Alle Termine','Der <em>Reisekalender.</em>')}
   <p>Wähle einen Termin für den Wochenplan und die Kosten. Bei einer Vormerkung melden wir uns, sobald die Details feststehen.</p>
   ${years.map(y=>`<h3>${y}${y==='2029'?' · Ausblick':''}</h3>`+timeline.filter(([id,n])=>reisen[id].termine[n].includes(y)).map(([id,n])=>{
-    const t=reisen[id];return `<a href="#reise/${id}/${n}"><span>${date(t,n)}</span><b>${t.ziel}</b><small>${tentative(id,n)?'Vormerken':'Anfragen'}</small>${jump}</a>`;
+    const t=reisen[id];return `<a href="${tripURL(id,n)}"><span>${date(t,n)}</span><b>${t.ziel}</b><small>${tentative(id,n)?'Vormerken':'Anfragen'}</small>${jump}</a>`;
   }).join('')).join('')}</div>`;
 }
 
@@ -260,7 +262,7 @@ function hotels(){
     <a class="btn solid" href="mailto:ron@perduss.media?subject=Longevity%20im%20Hotel">ron@perduss.media ${jump}</a></div>`;
 }
 function request(id,n){
-  const optionsTrip=options([['','Noch offen'],...order.map(k=>[k,reisen[k].ziel])],id);
+  const optionsTrip=options([['','Noch offen'],...order.map(k=>[k,k==='adhs'?'Mecklenburg-Vorpommern · September':reisen[k].ziel])],id);
   inside.innerHTML=`<div class="page request">
     ${subhead('Kontakt mit Ron','Erzähl uns von <em>deiner Reise.</em>')}
     <p>Wir lernen uns in Ruhe kennen und schauen gemeinsam, ob die Woche zu dir passt. Deine Anfrage ist unverbindlich.</p>
@@ -289,7 +291,11 @@ function request(id,n){
   let epoch=0;
   function clearDraft(){epoch++;draft.hidden=true;link.removeAttribute('href');body.textContent=subject.textContent=status.textContent='';email.setCustomValidity('');name.setCustomValidity('')}
   const reserve=()=>target.value&&tentative(target.value,time.value);
-  function hint(){one('#kind').textContent=target.value==='thailand'&&time.value==='0'?'Unverbindliche Programmanfrage ohne Unterkunft':reserve()?'Vormerkung · Wir melden uns, wenn die Details feststehen.':'Unverbindliche Anfrage'}
+  function hint(){
+    const north=target.value==='adhs';
+    one('#message').closest('label').hidden=north;
+    one('#message').disabled=north;
+    one('#kind').textContent=north?'Unverbindliche Vormerkung · Bitte keine Gesundheitsdaten senden.':target.value==='thailand'&&time.value==='0'?'Unverbindliche Programmanfrage ohne Unterkunft':reserve()?'Vormerkung · Wir melden uns, wenn die Details feststehen.':'Unverbindliche Anfrage'}
   function dates(i=0){
     const t=reisen[target.value];
     time.innerHTML=options(t?[...t.termine.map((dt,j)=>[j,dt]),['','Noch offen']]:[['','Noch offen']],i);
@@ -304,10 +310,10 @@ function request(id,n){
     if(!name.value.trim())name.setCustomValidity('Bitte gib deinen Namen an.');
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))email.setCustomValidity('Bitte prüfe deine E-Mail-Adresse.');
     if(!form.reportValidity())return;
-    const topic=reserve()?'Vormerkung':'Anfrage',where=target.value?reisen[target.value].ziel:'Reiseziel noch offen',when=time.value===''?'Termin noch offen':time.selectedOptions[0].text;
+    const topic=reserve()?'Vormerkung':'Anfrage',where=target.value==='adhs'?reisen.adhs.ort:target.value?reisen[target.value].ziel:'Reiseziel noch offen',when=time.value===''?'Termin noch offen':time.selectedOptions[0].text;
     subject.textContent=topic+' · '+where+' · '+when;
     const lines=['Hallo Ron,','',reserve()?'ich möchte mich unverbindlich vormerken lassen.':target.value==='thailand'&&time.value==='0'?'ich interessiere mich unverbindlich für das Retreat-Programm auf Phuket ohne Unterkunft.':'ich interessiere mich für eine Auszeit mit euch.',where+' · '+when,'Personen: '+one('#people').value];
-    if(one('#message').value.trim())lines.push('',one('#message').value.trim());
+    if(!one('#message').disabled&&one('#message').value.trim())lines.push('',one('#message').value.trim());
     lines.push('','Viele Grüße',name.value.trim(),email.value.trim());
     body.textContent=lines.join('\n');
     link.href='mailto:ron@perduss.media?subject='+encodeURIComponent(subject.textContent)+'&body='+encodeURIComponent(body.textContent);
@@ -349,6 +355,7 @@ function fromURL(){
   removeViewer();
   if(player.open)player.close();
   const [kind,p1,p2]=location.hash.slice(1).split('/');
+  if(kind==='reise'&&Object.hasOwn(reisen,p1)&&reisen[p1].seite){location.replace(reisen[p1].seite);return}
   if(!screenNames.has(kind)){
     if(panel.open)restore();
     origin=location.hash;return;
