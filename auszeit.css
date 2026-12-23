@@ -558,3 +558,15 @@ body.standalone{background:var(--paper)}
 .intro .triphost strong{display:block;font:480 clamp(24px,2.1vw,33px)/1.1 var(--serif);letter-spacing:-.03em;text-wrap:balance}
 .intro .triphost p{font-size:16px;line-height:1.45;margin:6px 0 0;color:var(--muted)}
 .trip .print>span{max-width:calc(100% - 34px)}
+
+/* Interessentenliste 2027 */
+.liste-banner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(23px,3vw,48px);background:var(--ink);color:var(--paper);border-radius:17px;margin-top:clamp(28px,3vw,52px)}
+.liste-banner h3{font-size:clamp(32px,3.2vw,52px);margin:0 0 8px}
+.liste-banner p{max-width:57ch}
+.liste-banner .btn{color:var(--ink)}
+.liste-banner .btn:hover{background:white}
+#panel .listenlink{display:inline-flex;max-width:100%;margin-top:16px;font-size:16px;color:var(--copper);text-decoration:underline;text-underline-offset:.25em}
+#panel .listenlink .ic{flex-shrink:0}
+#answers a{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:800px){.liste-banner{display:grid;justify-items:start}}
+@media(max-width:360px){.head .inquire .ic{display:none}.liste-banner .btn{padding-inline:13px}}

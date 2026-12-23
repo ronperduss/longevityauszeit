@@ -221,6 +221,7 @@ function tripPage(id,n){
       ${expert?'<div class="triphost"><strong>Mit Ron Perduss und '+expert.name+'</strong><p>Achim hat für diese Woche zugesagt und beantwortet vor Ort deine Fragen zur Ernährung.</p></div>':''}
       <p>${desc}</p>
       ${note}
+      ${n===0&&['mallorca','bali','thailand'].includes(id)?'<a class="textlink listenlink" href="interesse.html">Auf die Interessentenliste 2027 '+jump+'</a>':''}
       <div class="tripButtons"><a class="btn solid" href="#anfrage/${id}/${n}">${tentative(id,n)?'Unverbindlich vormerken':phuket?'Programm anfragen':'Reise anfragen'} ${jump}</a>
       ${dayList&&!later?`<button id="weekjump" class="textlink">Wochenplan ${icon('arrow','down')}</button>`:''}</div>
       ${phuket?mangoSection:''}
@@ -274,6 +275,7 @@ function request(id,n){
   inside.innerHTML=`<div class="page request">
     ${subhead('Kontakt mit Ron','Erzähl uns von <em>deiner Reise.</em>')}
     <p>Wir lernen uns in Ruhe kennen und schauen gemeinsam, ob die Woche zu dir passt. Deine Anfrage ist unverbindlich.</p>
+    ${!id||(n===0&&['mallorca','bali','thailand'].includes(id))?'<a class="textlink listenlink" href="interesse.html">Nur Infos für 2027? Zur Interessentenliste '+jump+'</a>':''}
     <form id="mailform" method="dialog">
       <div class="fields">
         <label>Wohin?<select id="target">${optionsTrip}</select></label>

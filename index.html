@@ -18,9 +18,9 @@
   <meta name="description" content="Longevity-Reisen mit Ron Perduss. Im Frühjahr 2027 ist Achim Sam auf Mallorca und Phuket dabei. Entdecke die geplanten Termine und das Programm.">
   <link rel="icon" href="sonne.svg" type="image/svg+xml">
   <link rel="preload" href="bilder/boot.jpg" as="image">
-  <link rel="stylesheet" href="auszeit.css?v=36ade6f584">
-  <script defer src="inhalte.js?v=a503e8594a"></script>
-  <script defer src="auszeit.js?v=9581c32821"></script>
+  <link rel="stylesheet" href="auszeit.css?v=6f1a773ad4">
+  <script defer src="inhalte.js?v=75f61a80d1"></script>
+  <script defer src="auszeit.js?v=2a16913b5b"></script>
 <script>if(location.protocol!=="file:"){const old={"thailand": "reise/thailand", "bali": "reise/bali", "mallorca": "reise/mallorca", "gaeste-videos": "stimmen", "orte": "reisen", "longevity": "ueber-uns", "kontakt": "anfrage", "termin": "reise/bali", "unterkunft": "reise/bali", "verlaengerung": "reise/bali", "hotelangebote-thailand": "reise/thailand", "wissen": "fragen", "ernaehrung": "katalog/essen", "hotel-anfrage": "hotels", "woche-bali": "reise/bali", "termin-bali": "reise/bali", "unterkunft-bali": "reise/bali", "verlaengerung-bali": "reise/bali", "film-bali-text": "reise/bali", "woche-thailand": "reise/thailand", "termin-thailand": "reise/thailand", "unterkunft-thailand": "reise/thailand", "verlaengerung-thailand": "reise/thailand", "film-thailand-text": "reise/thailand", "woche-mallorca": "reise/mallorca", "termin-mallorca": "reise/mallorca", "unterkunft-mallorca": "reise/mallorca", "verlaengerung-mallorca": "reise/mallorca", "film-mallorca-text": "reise/mallorca"};const id=location.hash.slice(1).toLowerCase();if(Object.hasOwn(old,id))history.replaceState(null,"","#"+old[id]);}</script>
 </head>
 <body>
@@ -49,6 +49,7 @@
           <a href="#reisen">Nächste Auszeiten</a>
           <a href="#katalog">Alle Reisen</a>
           <a href="#termine">Reisekalender</a>
+          <a href="#anfrage">Reise anfragen</a>
           <a href="spaetsommer.html">ADHS-Retreat 2027</a>
         </div>
       </div>
@@ -58,7 +59,7 @@
       <a href="#fragen">Fragen</a>
     </nav>
     <div class="right">
-      <a href="#anfrage" class="btn inquire"><span class="full">Reise anfragen</span><span class="short">Anfragen</span><svg class="ic"><use href="#jump"/></svg></a>
+      <a href="interesse.html" class="btn inquire" aria-label="In die Interessentenliste eintragen"><span class="full">Interessentenliste</span><span class="short">Eintragen</span><svg class="ic"><use href="#jump"/></svg></a>
       <button id="hamburger" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen"><span></span><span></span></button>
     </div>
   </div>
@@ -96,6 +97,11 @@
       <a class="textlink" href="#termine"><svg class="ic"><use href="#cal"/></svg>Alle Termine <svg class="ic"><use href="#jump"/></svg></a>
     </div>
     <div class="grid3" id="auswahl"></div><noscript><div class="nojs"><b>Unsere Reisen</b><ul><li><a href="/reise-thailand.html">Phuket · 4. bis 11. Mai 2027 mit Achim Sam · weiterer Termin im Mai 2028</a></li><li><a href="/reise-bali.html">Bali · Oktober 2027, Oktober 2028</a></li><li><a href="/reise-mallorca.html">Mallorca mit Achim Sam · 24. April bis 1. Mai 2027 (geplant)</a></li><li><a href="/reise-ungarn.html">Hévíz · Winter 2027/28</a></li><li><a href="/reise-kueche.html">Toskana · 24. bis 29. Oktober 2027, 22. bis 27. Oktober 2028</a></li><li><a href="/reise-neustart.html">La Gomera · 15. bis 22. Januar 2028</a></li><li><a href="/reise-mitte.html">Algarve · 11. bis 18. März 2028</a></li><li><a href="/reise-essen.html">Südtirol · 17. bis 22. September 2028</a></li><li><a href="/reise-schlaf.html">Allgäu · 5. bis 10. November 2028</a></li><li><a href="/reise-atem.html">Yoga am Meer · Frühjahr 2029</a></li><li><a href="/reise-sardinien.html">Sardinien · Herbst 2029</a></li><li><a href="/reise-fasten.html">Fastenwoche · Frühjahr 2029</a></li></ul><a href="/kontakt.html">Reise anfragen</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">Teilnahmebedingungen</a></div></noscript>
+    <aside class="liste-banner">
+      <div><h3>Welche Reise <em>passt zu dir?</em></h3>
+      <p>Mallorca, Bali, Vietnam oder Phuket? Wähle deine Ziele und erhalte einmal eine E-Mail zum Planungsstand für 2027.</p></div>
+      <a class="btn gold" href="interesse.html">Kostenlos eintragen <svg class="ic"><use href="#arrow"/></svg></a>
+    </aside>
     <a class="nordkarte" href="spaetsommer.html">
       <img src="bilder/ostsee-gras.jpg" alt="Dünengras an der Ostsee auf Usedom" loading="lazy" width="1280" height="848">
       <div><p class="label">Mecklenburg-Vorpommern · In Planung</p>
@@ -152,7 +158,7 @@
 <footer><div class="wrap">
   <div class="footer-top">
     <a class="brand" href="#start"><svg class="sun" aria-hidden="true"><use href="#sonnenlogo"/></svg><span>Longevity Retreat <small>by Ron Perduss</small></span></a>
-    <div><a href="#katalog">Alle Reisen</a><a href="#termine">Termine</a><a href="#finder">Reisefinder</a></div>
+    <div><a href="#katalog">Alle Reisen</a><a href="#termine">Termine</a><a href="interesse.html">Interessentenliste</a><a href="#finder">Reisefinder</a></div>
     <div><a href="#team">Unser Team</a><a href="#hotels">Für Hotels</a><a href="#fragen">Häufige Fragen</a></div>
     <div><a href="mailto:ron@perduss.media">ron@perduss.media</a><a href="https://www.instagram.com/longevity_retreat_asia/" rel="noopener" target="_blank">Instagram ↗</a></div>
   </div>
