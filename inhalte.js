@@ -74,12 +74,12 @@ const auszeit = {
         "Alle Ausflüge und Workshops laut Wochenplan, außer am freien Tag"
       ],
       "nicht": [
-        "Deine eigene Villa mit Frühstück, rund 770 € für sieben Nächte, du buchst sie direkt beim Resort",
+        "Unterkunft und Frühstück",
         "Abendessen und die übrigen Mittagessen",
         "Flug und Flughafentransfer",
         "Versicherungen"
       ],
-      "zimmer": "Geplant ist eine eigene Villa in Rawai mit Terrasse und Frühstück. Die genaue Unterkunft und den Buchungsweg erfährst du vor deiner Entscheidung.",
+      "zimmer": "Für Mai 2027 ist das Mangosteen Ayurveda & Wellness Resort in Rawai vorgesehen. Die Direktbuchung beim Hotel ist noch in Klärung.",
       "themen": [
         "Bewegung",
         "Ernährung",
@@ -830,7 +830,7 @@ const auszeit = {
   "fragen": [
     [
       "Was buche ich bei euch, und was beim Hotel?",
-      "Bei uns buchst du das Programm: alle Einheiten, Vorträge, Workshops, Ausflüge und die gemeinsamen Mahlzeiten laut Wochenplan. Dein Zimmer buchst du direkt beim Partnerhaus. Wir nennen dir die Häuser und helfen bei der Auswahl."
+      "Bei uns fragst du das Retreat-Programm an. Welche Mahlzeiten und Aktivitäten dazugehören, steht im jeweiligen Angebot. Wir nehmen keine Zimmerbuchungen oder Zahlungen für deine Unterkunft entgegen."
     ],
     [
       "Muss ich fit sein?",

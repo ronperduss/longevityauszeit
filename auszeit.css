@@ -506,3 +506,30 @@ body.standalone{background:var(--paper)}
 .standalone .home{margin-top:42px}
 .nojs{padding:30px var(--gutter);background:var(--tint)}
 .nojs a{display:inline-block;margin:5px 16px 5px 0;text-decoration:underline}
+
+/* Hotelbilder für das Programm in Rawai */
+.mango{margin:28px 0 34px;border-top:1px solid var(--fine);padding-top:27px}
+.mango h3{font:450 clamp(31px,3vw,40px)/1.07 var(--serif);letter-spacing:-.03em;margin:0 0 14px}
+.villaGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0 12px}
+.villaGrid a{display:block;position:relative;overflow:hidden;border-radius:8px;aspect-ratio:1.28;color:white;background:var(--deep);text-decoration:none}
+.villaGrid a:first-child,.villaGrid a:last-child{grid-column:1/-1;aspect-ratio:2}
+.villaGrid a span{position:absolute;inset:auto 0 0;display:block;padding:36px 14px 12px;line-height:1.3;font-size:15px;font-weight:550;color:white;background:linear-gradient(transparent,rgba(8,30,27,.88))}
+.villaGrid img{transition:transform .35s ease}
+.villaGrid a:after{content:'↗';position:absolute;right:9px;top:9px;background:#102821ad;border:1px solid #fff9;border-radius:50%;height:28px;width:28px;text-align:center;line-height:26px;font:18px/26px Arial;color:white}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.villaGrid a:hover img{transform:scale(1.035)}}
+.mango .note{font-size:13px}
+.mango .villaStatus{border-left:2px solid var(--copper);padding-left:16px;margin-top:22px;font-size:15px}
+.villaStatus strong{display:block;margin-bottom:4px}
+.villaView{background:var(--deep);color:white;width:min(95vw,1100px);max-height:97dvh}
+.villaView>div{position:relative}
+.villaView img{height:min(73dvh,72vw);object-fit:contain;background:#0d211d}
+.villaView button{height:44px;width:44px;border-radius:50%;border:1px solid #fff9;flex:none;display:grid;place-items:center}
+.villaView>div>button{position:absolute;right:12px;top:12px;background:#102821cf}
+.villaView>div>div{display:flex;align-items:center;justify-content:space-between;text-align:center;font-size:15px;gap:8px;padding:12px}
+@media(max-width:560px){
+  .villaGrid{gap:7px}.villaGrid a{aspect-ratio:.96}.villaGrid a:first-child,.villaGrid a:last-child{aspect-ratio:1.5}
+  .villaGrid a span{font-size:13px;padding:35px 9px 9px}.villaView>div>div{font-size:13px}
+  .villaGrid a:after{width:24px;height:24px;line-height:22px;right:7px;top:7px}
+}
+
+#villaJump{color:var(--copper);font-size:15px;padding:5px 0 2px}

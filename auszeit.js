@@ -23,7 +23,9 @@ const order=[...featured,'kueche','ungarn','neustart','mitte','essen','schlaf','
 const date=(t,i=0)=>t.termine[i].replace(' bis ','–');
 const cost=(t,n=0)=>t.preis==='folgt'||(n&&['Phuket','Bali'].includes(t.ziel))?'Preis folgt':'Programm '+t.preis;
 function card(id,n=0){
-  const t=reisen[id],[img,alt,copy]=pics[id];
+  const t=reisen[id],[img,alt,copy]=id==='thailand'&&n===0
+    ? ['mangosteen/pool','Pool und Palmen im Mangosteen mit Blick über Rawai','Unser Longevity-Programm auf Phuket. Geplanter Ort ist das Mangosteen in Rawai.']
+    : pics[id];
   return `<a class="trip" href="#reise/${id}/${n}">
     <div class="print"><img src="bilder/${img}.jpg" loading="lazy" alt="${alt}"><span>${date(t,n)}</span></div>
     <div class="cardline"><h3>${t.ziel}</h3>${fwd}</div>
@@ -80,7 +82,6 @@ const wishes={
 };
 one('#wishes').innerHTML=Object.entries(wishes).map(([id,[label]])=>`<a href="#katalog/${id}">${label}${right}</a>`).join('');
 const fold=(title,text,cl='')=>`<details class="${cl}"><summary>${title}${icon('plus')}</summary>${text}</details>`;
-fragen[0][1]='Bei uns buchst du das Programm mit den im Wochenplan genannten Einheiten. Die Unterkunft buchst und bezahlst du direkt beim jeweiligen Haus. Welche Mahlzeiten und Ausflüge dabei sind, steht bei jeder Reise.';
 one('#answers').innerHTML=fragen.map(([q,a])=>fold(q,'<p>'+a+'</p>')).join('');
 const clips=one('#clips'),pBack=one('#vprev'),pNext=one('#vnext');
 clips.innerHTML=filme.map((q,i)=>`<button class="clip" data-film="gast-${i+1}" aria-label="Film ${i+1} abspielen. ${q}"><img src="bilder/gast-${i+1}.jpg" alt="" loading="lazy">${play}<span class="quote">„${q}“</span></button>`).join('');
@@ -147,33 +148,89 @@ function calendar(){
 }
 
 const list=rows=>'<ul>'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+const mangoSection=`<section class="mango" aria-labelledby="villaHeading">
+<p class="label">Rawai · Phuket</p>
+<h3 id="villaHeading">Ein Blick ins Mangosteen</h3>
+<p>Von der Terrasse schaust du in den Garten. In der 58 m² großen Superior Jacuzzi Villa trennen wenige Stufen den Wohnbereich vom Bett. Im offenen Bad hast du eine Regendusche und einen eigenen Whirlpool.</p>
+<div class="villaGrid"><a href="bilder/mangosteen/villa.jpg" aria-label="Superior Jacuzzi Villa – Foto vergrößern"><img loading="lazy" decoding="async" src="bilder/mangosteen/villa.jpg" alt="Wohnbereich und Bett auf zwei Ebenen unter einer hohen Holzdecke"><span>Superior Jacuzzi Villa</span></a>
+<a href="bilder/mangosteen/whirlpool.jpg" aria-label="Privater Whirlpool – Foto vergrößern"><img loading="lazy" decoding="async" src="bilder/mangosteen/whirlpool.jpg" alt="Whirlpool und Regendusche im offenen Bad der Villa"><span>Privater Whirlpool</span></a>
+<a href="bilder/mangosteen/yoga.jpg" aria-label="Yogaraum – Foto vergrößern"><img loading="lazy" decoding="async" src="bilder/mangosteen/yoga.jpg" alt="Runder Yogaraum mit hoher Holzdecke und Blick ins Grüne"><span>Yogaraum</span></a>
+<a href="bilder/mangosteen/garten.jpg" aria-label="Gartenwege – Foto vergrößern"><img loading="lazy" decoding="async" src="bilder/mangosteen/garten.jpg" alt="Roter Weg zwischen Palmen und großen tropischen Blättern"><span>Gartenwege</span></a>
+<a href="bilder/mangosteen/restaurant.jpg" aria-label="Restaurant am Abend – Foto vergrößern"><img loading="lazy" decoding="async" src="bilder/mangosteen/restaurant.jpg" alt="Beleuchtetes Restaurant am Wasser in der Dämmerung"><span>Restaurant am Abend</span></a>
+<a href="bilder/mangosteen/resort.jpg" aria-label="Das Resort von oben – Foto vergrößern"><img loading="lazy" decoding="async" src="bilder/mangosteen/resort.jpg" alt="Pool, Sonnenschirme und Pavillons inmitten der Bäume"><span>Das Resort von oben</span></a>
+</div>
+<p class="note">Beispielbilder der Superior-Kategorie und der Anlage. Fotos © Mangosteen Ayurveda &amp; Wellness Resort.</p>
+<p class="villaStatus"><strong>Unterkunft separat</strong>Bei uns fragst du nur das Programm an. Für Mai 2027 ist die Direktbuchung beim Hotel vorgesehen. Buchungsweg, Preise und Verfügbarkeit sind noch offen. Bitte warte mit deiner Zimmerbuchung, bis der Termin bestätigt ist.</p>
+</section>`;
+function villaViewer(){
+  const links=all('.villaGrid a',inside);
+  const viewer=document.createElement('dialog');
+  viewer.className='villaView';
+  viewer.setAttribute('aria-label','Fotos aus dem Mangosteen');
+  viewer.innerHTML=`<div><button aria-label="Schließen" autofocus>${icon('x')}</button>
+    <img alt=""><div><button aria-label="Vorheriges Foto">${icon('arrow','back')}</button>
+    <span aria-live="polite"></span><button aria-label="Nächstes Foto">${right}</button></div></div>`;
+  document.body.append(viewer);
+  const [close,prev,next]=all('button',viewer),img=one('img',viewer);
+  let current=0;
+  function show(n){
+    current=(n+links.length)%links.length;
+    const link=links[current];
+    img.alt=one('img',link).alt;img.src=link.href;
+    one('span',viewer).textContent=(current+1)+' / '+links.length+' · '+link.textContent.trim();
+  }
+  links.forEach((a,i)=>a.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();show(i);viewer.showModal();
+  });
+  close.onclick=()=>viewer.close();
+  viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+  prev.onclick=()=>show(current-1);
+  next.onclick=()=>show(current+1);
+  viewer.onkeydown=e=>{
+    if(e.key==='ArrowLeft')prev.click();
+    if(e.key==='ArrowRight')next.click();
+  };
+}
+function removeViewer(){one('.villaView')?.remove()}
 function tripPage(id,n){
+  removeViewer();
   const t=reisen[id],phuket=id==='thailand'&&n===0,later=n>0&&['thailand','bali'].includes(id);
   const title=t.ziel,media=id==='bali'?'asien':id;
   const dayList=t.tage?t.tage.map(([day,story,am,pm],i)=>`<div class="day"><span>${phuket?['Di 4.','Mi 5.','Do 6.','Fr 7.','Sa 8.','So 9.','Mo 10.','Di 11.'][i]+' Mai':day}</span><div><h4>${story}</h4><p>${am}</p><p>${pm}</p></div></div>`).join(''):'';
   const timing=t.termine.length>1?`<div class="dates" role="group" aria-label="Reisetermin">${t.termine.map((d,i)=>`<button data-index="${i}" aria-pressed="${i===n}">${date(t,i)}</button>`).join('')}</div>`:'';
-  const desc=later?'Wir planen eine weitere Woche im '+t.termine[n]+'. Du kannst dich schon vormerken. Reisetage, Kosten und Programm für 2028 folgen.':phuket?'Der Samstag gehört dir. Am Sonntag kochst du dein eigenes Thai-Mittagessen. Am Montag stellst du deinen Plan für zu Hause zusammen.':t.fuer;
+  const desc=later?'Wir planen eine weitere Woche im '+t.termine[n]+'. Du kannst dich schon vormerken. Reisetage, Kosten und Programm für 2028 folgen.':phuket?'Wir verbinden Bewegung, Ernährung, Medizin und Mindset – vom Yoga am Morgen bis zum persönlichen Coaching.':t.fuer;
   const country={thailand:'Thailand',mallorca:'Spanien',bali:'Indonesien',kueche:'Italien',ungarn:'Ungarn',neustart:'Spanien',mitte:'Portugal',essen:'Italien',schlaf:'Deutschland',sardinien:'Italien'};
-  const note=phuket?`<dl class="total"><div><dt>Programm pro Person</dt><dd>1.790 €</dd></div><div><dt>Eigene Villa mit Frühstück</dt><dd>ca. 770 €</dd></div><div><dt>Zur Orientierung</dt><dd>ca. 2.560 €</dd></div></dl><p class="note">Für die Villa zur Einzelbelegung zahlst du 28.000 Baht direkt beim Resort. Der Eurobetrag hängt vom Wechselkurs ab. Zwei Mittagessen sind inklusive, in der Altstadt und beim Kochkurs. Flug, Transfer, weitere Mittagessen und Abendessen kommen dazu.</p>`:
+  const note=phuket?`<dl class="total"><div><dt>Programm pro Person</dt><dd>1.790 €</dd></div></dl><p class="note">Zwei Mittagessen sind enthalten, in der Altstadt und beim Kochkurs. Unterkunft, Anreise, Transfers und weitere Mahlzeiten zahlst du separat.</p>`:
     `<p class="price">${cost(t,n)}${cost(t,n)==='Preis folgt'?'':' pro Person'}</p><p class="note">${later?'Die Angaben aus 2027 gelten nur für die erste Reise.':t.preis==='folgt'?'Den Preis für Programm und Unterkunft teilen wir dir mit dem genauen Termin mit.':(t.spaeter?'Geplanter Preis. ':'')+'Unterkunft und Anreise kommen hinzu.'}</p>`;
   inside.innerHTML=`<article class="detail">
-    <div class="scene"><img src="bilder/${pics[id][0]}.jpg" alt="${pics[id][1]}">
-    ${featured.includes(id)?`<button class="watch" data-film="${media}">${play}Film ansehen</button>`:''}</div>
+    <div class="scene">${phuket?'<picture><source media="(max-width: 850px)" srcset="bilder/mangosteen/pool.jpg"><img src="bilder/mangosteen/ausblick.jpg" alt="Blick über den Pool des Mangosteen und die Palmen bis zum Meer"></picture>':`<img src="bilder/${pics[id][0]}.jpg" alt="${pics[id][1]}">`}
+    ${featured.includes(id)?`<button class="watch" data-film="${media}">${play}${phuket?'Phuket-Film ansehen':'Film ansehen'}</button>`:''}</div>
     <div class="intro">${subhead(country[id]||'In Planung',title)}
       ${timing||`<div class="tripdate">${date(t,n)}</div>`}
-      <div class="shortfacts">${t.naechte}</div>
+      <div class="shortfacts">${phuket?'Geplant in Rawai · Mangosteen Ayurveda &amp; Wellness Resort<br><button id="villaJump" class="textlink">Villa und Resort ansehen ↓</button>':t.naechte}</div>
       <p>${desc}</p>
       ${note}
-      <div class="tripButtons"><a class="btn solid" href="#anfrage/${id}/${n}">${tentative(id,n)?'Unverbindlich vormerken':'Reise anfragen'} ${jump}</a>
+      <div class="tripButtons"><a class="btn solid" href="#anfrage/${id}/${n}">${tentative(id,n)?'Unverbindlich vormerken':phuket?'Programm anfragen':'Reise anfragen'} ${jump}</a>
       ${dayList&&!later?`<button id="weekjump" class="textlink">Wochenplan ${icon('arrow','down')}</button>`:''}</div>
+      ${phuket?mangoSection:''}
       <div class="bring"><h3>Das nimmst du <em>mit.</em></h3><p>${t.mit}</p></div>
       ${!later&&dayList?fold('Deine Beispielwoche',`<p>${t.rhythmus||'So planen wir die Tage. Einzelne Programmpunkte können sich noch ändern.'}</p>${dayList}`,'week'):''}
       ${!later&&t.drin?fold('Im Programm enthalten',list(t.drin)):''}
       ${!later&&t.nicht?fold('Das kommt noch dazu',list(t.nicht)):''}
-      ${!later?fold('Ort und Unterkunft',`<p>${t.ort_lang}</p><p>${t.zimmer||'Die Einzelheiten zur Unterkunft folgen.'}</p>`):''}
+      ${!later&&!phuket?fold('Ort und Unterkunft',`<p>${t.ort_lang}</p><p>${t.zimmer||'Die Einzelheiten zur Unterkunft folgen.'}</p>`):''}
       ${fold('Wer die Reise begleitet',`<p>Geplant sind Beiträge von ${t.gastgeber.map(k=>team[k].name).join(', ')}. Je nach Thema sind einige Fachleute per Video dabei.</p><a class="textlink" href="#team">Zum Team ${right}</a>`)}
       ${phuket?'<a class="inline" href="#agb">Teilnahmebedingungen für Phuket</a>':''}
     </div></article>`;
+  if(phuket){
+    villaViewer();
+    one('#villaJump').onclick=()=>{
+      const title=one('#villaHeading');
+      title.tabIndex=-1;
+      title.focus({preventScroll:true});
+      one('.mango').scrollIntoView({block:'start'});
+    };
+  }
   all('.dates button').forEach(button=>button.onclick=()=>{
     if(n===Number(button.dataset.index))return;
     setRoute('#reise/'+id+'/'+button.dataset.index);tripPage(id,Number(button.dataset.index));
@@ -232,7 +289,7 @@ function request(id,n){
   let epoch=0;
   function clearDraft(){epoch++;draft.hidden=true;link.removeAttribute('href');body.textContent=subject.textContent=status.textContent='';email.setCustomValidity('');name.setCustomValidity('')}
   const reserve=()=>target.value&&tentative(target.value,time.value);
-  function hint(){one('#kind').textContent=reserve()?'Vormerkung · Wir melden uns, wenn die Details feststehen.':'Unverbindliche Anfrage'}
+  function hint(){one('#kind').textContent=target.value==='thailand'&&time.value==='0'?'Unverbindliche Programmanfrage ohne Unterkunft':reserve()?'Vormerkung · Wir melden uns, wenn die Details feststehen.':'Unverbindliche Anfrage'}
   function dates(i=0){
     const t=reisen[target.value];
     time.innerHTML=options(t?[...t.termine.map((dt,j)=>[j,dt]),['','Noch offen']]:[['','Noch offen']],i);
@@ -249,7 +306,7 @@ function request(id,n){
     if(!form.reportValidity())return;
     const topic=reserve()?'Vormerkung':'Anfrage',where=target.value?reisen[target.value].ziel:'Reiseziel noch offen',when=time.value===''?'Termin noch offen':time.selectedOptions[0].text;
     subject.textContent=topic+' · '+where+' · '+when;
-    const lines=['Hallo Ron,','',reserve()?'ich möchte mich unverbindlich vormerken lassen.':'ich interessiere mich für eine Auszeit mit euch.',where+' · '+when,'Personen: '+one('#people').value];
+    const lines=['Hallo Ron,','',reserve()?'ich möchte mich unverbindlich vormerken lassen.':target.value==='thailand'&&time.value==='0'?'ich interessiere mich unverbindlich für das Retreat-Programm auf Phuket ohne Unterkunft.':'ich interessiere mich für eine Auszeit mit euch.',where+' · '+when,'Personen: '+one('#people').value];
     if(one('#message').value.trim())lines.push('',one('#message').value.trim());
     lines.push('','Viele Grüße',name.value.trim(),email.value.trim());
     body.textContent=lines.join('\n');
@@ -275,6 +332,7 @@ const titleOriginal=document.title;
 const returnBtn=one('#return');
 let layers=[],origin='',present='',focusReturn;
 function restore(){
+  removeViewer();
   document.title=titleOriginal;
   if(panel.open)panel.close();
   present='';layers=[];inside.replaceChildren();
@@ -288,6 +346,7 @@ function closePanel(){
 one('#close').onclick=closePanel;
 panel.addEventListener('cancel',e=>{e.preventDefault();closePanel()});
 function fromURL(){
+  removeViewer();
   if(player.open)player.close();
   const [kind,p1,p2]=location.hash.slice(1).split('/');
   if(!screenNames.has(kind)){
