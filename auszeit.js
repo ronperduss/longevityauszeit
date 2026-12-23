@@ -23,6 +23,9 @@ const featured=['thailand','mallorca','bali'];
 const order=[...featured,'adhs','kueche','ungarn','neustart','mitte','essen','schlaf','atem','sardinien','fasten'];
 const tripURL=(id,n)=>reisen[id].seite||'#reise/'+id+'/'+n;
 const date=(t,i=0)=>t.termine[i].replace(' bis ','–');
+// Zusagen beziehen sich auf einen einzelnen Reisetermin.
+const guestExpert=(t,n)=>team[t.vorOrt?.[n]];
+const withExpert=(t,n)=>guestExpert(t,n)?'Mit '+guestExpert(t,n).name:'';
 const cost=(t,n=0)=>t.preis==='folgt'||(n&&['Phuket','Bali'].includes(t.ziel))?'Preis folgt':'Programm '+t.preis;
 function card(id,n=0){
   const t=reisen[id],[img,alt,copy]=id==='thailand'&&n===0
@@ -31,6 +34,7 @@ function card(id,n=0){
   return `<a class="trip" href="${tripURL(id,n)}">
     <div class="print"><img src="bilder/${img}.jpg" loading="lazy" alt="${alt}"><span>${date(t,n)}</span></div>
     <div class="cardline"><h3>${t.ziel}</h3>${fwd}</div>
+    ${withExpert(t,n)?'<strong class="hostline">'+withExpert(t,n)+'</strong>':''}
     <p>${copy}</p><div class="meta"><span>${t.naechte}</span><strong>${cost(t,n)}</strong></div>
   </a>`;
 }
@@ -60,9 +64,11 @@ document.addEventListener('keydown',e=>{
 matchMedia('(max-width:1000px)').addEventListener('change',()=>menu(false));
 const shots=all('.landscape img'),controls=all('.lines button');
 let shown=0;
+const springText=one('.cover .deck').textContent;
 function showSlide(n){
   shown=(n+shots.length)%shots.length;
   shots.forEach((v,i)=>{v.classList.toggle('active',i===shown);controls[i].setAttribute('aria-pressed',i===shown)});
+  one('.cover .deck').textContent=guestExpert(reisen[featured[shown]],0)?springText:'Gemeinsam kochen, in Bewegung kommen und zur Ruhe finden. Was dir guttut, nimmst du mit nach Hause.';
   one('#current').textContent='0'+(shown+1);
   one('#location').href='#reise/'+featured[shown];
   one('#location span').textContent=['Südthailand','Mallorca','Bali'][shown];
@@ -77,7 +83,7 @@ one('.cover').addEventListener('touchend',e=>{if(!start)return;const x=e.changed
 // Wünsche sind redaktionell den Inhalten der jeweiligen Woche zugeordnet.
 const wishes={
   bewegen:['Mehr Bewegung im Alltag',{mallorca:'Eine Yogafolge für den Morgen und ein Training ohne Studio.',bali:'Zwei Fitness-Checks und ein persönlicher Plan zum Weiterüben.',thailand:'Vier Yogamorgen und ein eigener Plan für die nächsten 30 Tage.',atem:'Eine eigene Übungsfolge mit Yoga und Atemtechniken.'}],
-  essen:['Neue Ideen für meine Küche',{kueche:'Ein Rezeptheft mit den Gerichten, die du selbst gekocht hast.',mallorca:'Auf dem Markt einkaufen und das Gemüse direkt in der Finca zubereiten.',thailand:'Thai-Kochkurs am Sonntag und Rezepte zum Mitnehmen.',essen:'Ein Wochenplan mit Einkaufsliste und ein genauer Blick aufs Etikett.',sardinien:'Mit den Menschen im Dorf kochen und Rezepte mitnehmen.'}],
+  essen:['Neue Ideen für meine Küche',{kueche:'Ein Rezeptheft mit den Gerichten, die du selbst gekocht hast.',mallorca:'Auf dem Markt einkaufen und das Gemüse gemeinsam zubereiten.',thailand:'Thai-Kochkurs am Sonntag und Rezepte zum Mitnehmen.',essen:'Ein Wochenplan mit Einkaufsliste und ein genauer Blick aufs Etikett.',sardinien:'Mit den Menschen im Dorf kochen und Rezepte mitnehmen.'}],
   ruhe:['Besser schlafen und abschalten',{schlaf:'Eine Abendroutine und Ideen für dein Schlafzimmer.',ungarn:'Eine ruhige Woche mit Thermalwasser in Hévíz.',atem:'Zwei Yoga-Einheiten am Tag, Atem und Meditation.',thailand:'Meditation am Morgen und ein ganzer freier Tag für dich.'}],
   anfang:['Klarheit für den nächsten Schritt',{adhs:'Mit ADHS im Alltag umgehen und einen konkreten ersten Schritt ausprobieren.',neustart:'Ein persönliches Gespräch und drei erste Schritte für die nächsten 90 Tage.',mitte:'Wechseljahre, Krafttraining und Zeit für deine Fragen.',bali:'Einzelgespräche und ein konkreter Plan für zu Hause.'}],
   wissen:['Meine Gesundheit besser verstehen',{adhs:'ADHS im Erwachsenenalter verstehen und Fragen anonym stellen.',mitte:'Eine Woche rund um Wechseljahre, Knochen, Muskeln und Schlaf.',schlaf:'Lerne deine innere Uhr kennen und entwickle deine Abendroutine.',thailand:'Vorträge zu Ernährung und Medizin und ein Begleitheft für zu Hause.',essen:'Finde heraus, was in deiner Einkaufstasche landet.'}]
@@ -132,7 +138,7 @@ function buildCatalog(key,year){
     one('#results').textContent=matches.length===1?'Eine passende Reise':matches.length+' Reisen'+(focus?' für deinen Wunsch':'');
     one('.choices').innerHTML=matches.map(([id,n])=>{
       const t=reisen[id];
-      return `<a class="choice" href="${tripURL(id,n)}"><img src="bilder/${pics[id][0]}.jpg" alt=""><div><small>${date(t,n)}${!y.value&&t.termine.length>1?' · weiterer Termin 2028':''}</small><h3>${t.ziel}</h3><p>${focus?focus[id]:pics[id][2]}</p><strong>${cost(t,n)} · ${t.naechte}</strong></div>${fwd}</a>`;
+      return `<a class="choice" href="${tripURL(id,n)}"><img src="bilder/${pics[id][0]}.jpg" alt=""><div><small>${date(t,n)}${!y.value&&t.termine.length>1?' · weiterer Termin 2028':''}</small><h3>${t.ziel}</h3>${withExpert(t,n)?'<strong class="hostline">'+withExpert(t,n)+(t.termine.length>1?' im Mai 2027':'')+'</strong>':''}<p>${focus?focus[id]:pics[id][2]}</p><strong>${cost(t,n)} · ${t.naechte}</strong></div>${fwd}</a>`;
     }).join('')||'<div class="none"><p>Zu diesem Wunsch ist für das gewählte Jahr keine Reise geplant.</p><button class="textlink" id="resetYear">Andere Jahre zeigen '+right+'</button></div>';
     if(one('#resetYear'))one('#resetYear').onclick=()=>{y.value='';filter(true);y.focus()};
     if(update)setRoute('#katalog/'+wish.value+'/'+y.value);
@@ -145,7 +151,7 @@ function calendar(){
   inside.innerHTML=`<div class="page calendar">${subhead('Alle Termine','Der <em>Reisekalender.</em>')}
   <p>Wähle einen Termin für den Wochenplan und die Kosten. Bei einer Vormerkung melden wir uns, sobald die Details feststehen.</p>
   ${years.map(y=>`<h3>${y}${y==='2029'?' · Ausblick':''}</h3>`+timeline.filter(([id,n])=>reisen[id].termine[n].includes(y)).map(([id,n])=>{
-    const t=reisen[id];return `<a href="${tripURL(id,n)}"><span>${date(t,n)}</span><b>${t.ziel}</b><small>${tentative(id,n)?'Vormerken':'Anfragen'}</small>${jump}</a>`;
+    const t=reisen[id];return `<a href="${tripURL(id,n)}"><span>${date(t,n)}</span><b>${t.ziel}${withExpert(t,n)?'<span class="hostline">'+withExpert(t,n)+'</span>':''}</b><small>${tentative(id,n)?'Vormerken':'Anfragen'}</small>${jump}</a>`;
   }).join('')).join('')}</div>`;
 }
 
@@ -198,19 +204,21 @@ function removeViewer(){one('.villaView')?.remove()}
 function tripPage(id,n){
   removeViewer();
   const t=reisen[id],phuket=id==='thailand'&&n===0,later=n>0&&['thailand','bali'].includes(id);
+  const expert=guestExpert(t,n);
   const title=t.ziel,media=id==='bali'?'asien':id;
   const dayList=t.tage?t.tage.map(([day,story,am,pm],i)=>`<div class="day"><span>${phuket?['Di 4.','Mi 5.','Do 6.','Fr 7.','Sa 8.','So 9.','Mo 10.','Di 11.'][i]+' Mai':day}</span><div><h4>${story}</h4><p>${am}</p><p>${pm}</p></div></div>`).join(''):'';
   const timing=t.termine.length>1?`<div class="dates" role="group" aria-label="Reisetermin">${t.termine.map((d,i)=>`<button data-index="${i}" aria-pressed="${i===n}">${date(t,i)}</button>`).join('')}</div>`:'';
   const desc=later?'Wir planen eine weitere Woche im '+t.termine[n]+'. Du kannst dich schon vormerken. Reisetage, Kosten und Programm für 2028 folgen.':phuket?'Wir verbinden Bewegung, Ernährung, Medizin und Mindset – vom Yoga am Morgen bis zum persönlichen Coaching.':t.fuer;
   const country={thailand:'Thailand',mallorca:'Spanien',bali:'Indonesien',kueche:'Italien',ungarn:'Ungarn',neustart:'Spanien',mitte:'Portugal',essen:'Italien',schlaf:'Deutschland',sardinien:'Italien'};
   const note=phuket?`<dl class="total"><div><dt>Programm pro Person</dt><dd>1.790 €</dd></div></dl><p class="note">Zwei Mittagessen sind enthalten, in der Altstadt und beim Kochkurs. Unterkunft, Anreise, Transfers und weitere Mahlzeiten zahlst du separat.</p>`:
-    `<p class="price">${cost(t,n)}${cost(t,n)==='Preis folgt'?'':' pro Person'}</p><p class="note">${later?'Die Angaben aus 2027 gelten nur für die erste Reise.':t.preis==='folgt'?'Den Preis für Programm und Unterkunft teilen wir dir mit dem genauen Termin mit.':(t.spaeter?'Geplanter Preis. ':'')+'Unterkunft und Anreise kommen hinzu.'}</p>`;
+    `<p class="price">${cost(t,n)}${cost(t,n)==='Preis folgt'?'':' pro Person'}</p><p class="note">${later?'Die Angaben aus 2027 gelten nur für die erste Reise.':id==='mallorca'?'Der Termin ist vorläufig. Unterkunft und Preis stehen noch nicht fest.':t.preis==='folgt'?'Den Preis für Programm und Unterkunft teilen wir dir mit dem genauen Termin mit.':(t.spaeter?'Geplanter Preis. ':'')+'Unterkunft und Anreise kommen hinzu.'}</p>`;
   inside.innerHTML=`<article class="detail">
     <div class="scene">${phuket?'<picture><source media="(max-width: 850px)" srcset="bilder/mangosteen/pool.jpg"><img src="bilder/mangosteen/ausblick.jpg" alt="Blick über den Pool des Mangosteen und die Palmen bis zum Meer"></picture>':`<img src="bilder/${pics[id][0]}.jpg" alt="${pics[id][1]}">`}
     ${featured.includes(id)?`<button class="watch" data-film="${media}">${play}${phuket?'Phuket-Film ansehen':'Film ansehen'}</button>`:''}</div>
     <div class="intro">${subhead(country[id]||'In Planung',title)}
       ${timing||`<div class="tripdate">${date(t,n)}</div>`}
       <div class="shortfacts">${phuket?'Geplant in Rawai · Mangosteen Ayurveda &amp; Wellness Resort<br><button id="villaJump" class="textlink">Villa und Resort ansehen ↓</button>':t.naechte}</div>
+      ${expert?'<div class="triphost"><strong>Mit Ron Perduss und '+expert.name+'</strong><p>Achim hat für diese Woche zugesagt und beantwortet vor Ort deine Fragen zur Ernährung.</p></div>':''}
       <p>${desc}</p>
       ${note}
       <div class="tripButtons"><a class="btn solid" href="#anfrage/${id}/${n}">${tentative(id,n)?'Unverbindlich vormerken':phuket?'Programm anfragen':'Reise anfragen'} ${jump}</a>
@@ -221,7 +229,7 @@ function tripPage(id,n){
       ${!later&&t.drin?fold('Im Programm enthalten',list(t.drin)):''}
       ${!later&&t.nicht?fold('Das kommt noch dazu',list(t.nicht)):''}
       ${!later&&!phuket?fold('Ort und Unterkunft',`<p>${t.ort_lang}</p><p>${t.zimmer||'Die Einzelheiten zur Unterkunft folgen.'}</p>`):''}
-      ${fold('Wer die Reise begleitet',`<p>Geplant sind Beiträge von ${t.gastgeber.map(k=>team[k].name).join(', ')}. Je nach Thema sind einige Fachleute per Video dabei.</p><a class="textlink" href="#team">Zum Team ${right}</a>`)}
+      ${fold('Wer die Reise begleitet',`<p>${expert?'Ron Perduss und '+expert.name+' begleiten dich vor Ort. Weitere Beiträge sind geplant von ':'Geplant sind Beiträge von '}${t.gastgeber.filter(k=>!expert||k!=='ron').map(k=>team[k].name).join(', ')}. Je nach Thema sind einige Fachleute per Video dabei.</p><a class="textlink" href="#team">Zum Team ${right}</a>`)}
       ${phuket?'<a class="inline" href="#agb">Teilnahmebedingungen für Phuket</a>':''}
     </div></article>`;
   if(phuket){

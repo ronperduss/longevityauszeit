@@ -12,6 +12,7 @@ const auszeit = {
       "seite": "spaetsommer.html"
     },
     "thailand": {
+      "vorOrt": { "0": "achim" },
       "titel": "Thailand im Mai",
       "unter": "Yoga, Thai-Kochkurs und Zeit für dich in Rawai auf Phuket",
       "ort": "Thailand",
@@ -199,11 +200,12 @@ const auszeit = {
       ]
     },
     "mallorca": {
+      "vorOrt": { "0": "achim" },
       "titel": "Mallorca im Frühjahr",
       "unter": "Essen und Bewegung im Hinterland von Mallorca",
       "grob": true,
       "ort": "Mallorca",
-      "ort_lang": "Im ruhigen Hinterland von Mallorca, zwischen Olivenbäumen und Feldern. Das Haus nennen wir dir mit Termin und Preis.",
+      "ort_lang": "Wir planen die Woche im Hinterland von Mallorca. Der genaue Ort ist noch offen.",
       "naechte": "7 Nächte geplant",
       "preis": "folgt",
       "gastgeber": [
@@ -211,7 +213,7 @@ const auszeit = {
         "stefan",
         "danny"
       ],
-      "fuer": "Für alle, die essen und sich bewegen wollen wie die Menschen am Mittelmeer. Für das Frühjahr 2027 planen wir eine Woche auf einer Finca. Die genauen Tage, das Haus und den Preis erfährst du, sobald sie feststehen. Aus vielen deutschen Städten fliegst du in zwei bis drei Stunden hin, ohne Zeitverschiebung.",
+      "fuer": "Wir planen eine Woche zwischen Olivenhainen und Küste. Auf dem Markt, beim Wandern und am gemeinsamen Tisch entdecken wir, was sich vom Leben am Mittelmeer mit nach Hause nehmen lässt.",
       "mit": "Dein Begleitheft „Dein Teller für zu Hause“ mit persönlichen Notizen, Einkaufsliste und Rezepten, dazu einen Trainingsplan, der ohne Studio funktioniert, und eine Yoga-Routine für 20 Minuten am Morgen.",
       "rhythmus": "7:30 Uhr Yoga, 8:30 Uhr Frühstück mit einer kurzen Erklärung, was auf dem Buffet steht und warum. 10 Uhr Bewegung, 13 Uhr Mittagessen, ab 15 Uhr freie Zeit und Einzelgespräche, 17 Uhr Teller-Lektion, 19:30 Uhr Abendessen, danach Vortrag oder Gespräch. An Ausflugs-, An- und Abreisetagen gelten eigene Zeiten.",
       "tage": [
@@ -277,7 +279,7 @@ const auszeit = {
         "Anreise und Flug",
         "Persönliche Ausgaben"
       ],
-      "zimmer": "Wo du wohnst und was es kostet, sagen wir dir zusammen mit Termin und Preis. Im Einzelnen kann sich der Ablauf noch ändern.",
+      "zimmer": "Sobald die Unterkunft und der Preis feststehen, informieren wir dich. Der Ablauf kann sich noch ändern.",
       "themen": [
         "Bewegung",
         "Ernährung",
@@ -285,7 +287,7 @@ const auszeit = {
       ],
       "ziel": "Mallorca",
       "termine": [
-        "Frühjahr 2027"
+        "24. April bis 1. Mai 2027 (geplant)"
       ]
     },
     "ungarn": {
@@ -784,6 +786,12 @@ const auszeit = {
       "rolle": "Verbraucherjournalist und Gastgeber",
       "bild": "ron-malaika.jpg",
       "text": "Bekannt aus Radio und Fernsehen. Ron prüft seit vielen Jahren, ob Produkte halten, was Anbieter versprechen. Die Reisen sind seine Idee."
+    },
+    "achim": {
+      "name": "Achim Sam",
+      "rolle": "Ernährungsexperte",
+      "ini": "AS",
+      "text": "Wie sieht ein gutes Mittagessen aus, wenn du wenig Zeit hast? Solche Fragen kannst du Achim direkt stellen. Er ist mit Ron auf Mallorca (24. April bis 1. Mai 2027) und auf Phuket (4. bis 11. Mai 2027) vor Ort."
     },
     "stefan": {
       "name": "Stefan Schleich-Kehr",

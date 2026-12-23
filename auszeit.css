@@ -550,3 +550,11 @@ body.standalone{background:var(--paper)}
   .nordkarte .label:before{width:16px}
   .nordkarte h3{font-size:clamp(30px,8.3vw,44px)}
 }
+
+/* Terminbezogene Begleitung */
+.trip .hostline,.choice .hostline,.calendar>a b .hostline{display:block;color:var(--copper);font:650 15px/1.35 DM,Arial,sans-serif;letter-spacing:normal;margin:3px 0 6px}
+.calendar>a b .hostline{font-size:14px;margin:4px 0 0}
+.intro .triphost{border-left:3px solid var(--copper);padding:2px 0 2px 17px;margin:0 0 22px}
+.intro .triphost strong{display:block;font:480 clamp(24px,2.1vw,33px)/1.1 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+.intro .triphost p{font-size:16px;line-height:1.45;margin:6px 0 0;color:var(--muted)}
+.trip .print>span{max-width:calc(100% - 34px)}
