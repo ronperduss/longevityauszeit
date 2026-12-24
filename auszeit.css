@@ -76,6 +76,7 @@ em{font-weight:350}
 .landscape{overflow:hidden;touch-action:pan-y}
 .landscape img{opacity:0;transition:opacity .85s;object-position:50% 49%}
 .landscape img.active{opacity:1}
+.landscape img.hoian{object-position:50% 56%;filter:brightness(.87)}
 .landscape img:first-child{width:108%;height:108%;top:-4%;object-position:50% 46%}
 .landscape:after{content:"";background:linear-gradient(180deg,#071f21b8,transparent 28%,transparent 73%,#061d2094),linear-gradient(90deg,#061e22b8 0%,#06242978 32%,#0e242511 68%,#081d2012)}
 .coverbody{padding-block:clamp(126px,10.4vw,190px) clamp(124px,9vw,162px)}
@@ -292,6 +293,9 @@ footer a:hover{color:var(--gold)}
   .base .round{width:36px;height:36px}
   .section-head{gap:6px}
 }
+@media(max-width:410px){
+  .counter>span{display:none}
+}
 @media(max-width:374px){
   :root{--gutter:4.7vw}
   .brand{font-size:23px;gap:6px}.sun{width:33px}.brand small{font-size:7.6px}
@@ -302,8 +306,7 @@ footer a:hover{color:var(--gold)}
   .actions .btn{padding:10px 13px;font-size:13px;gap:6px}
   .watch{gap:6px;font-size:12.5px}
   .actions .round{width:32px;height:32px}
-  .counter>span{display:none}
-  .lines button{width:24px}
+  .lines button{width:22px}
   .journeys .label{font-size:9.5px}
   .journeys h2{font-size:35px}
   .voices .section-head h2{font-size:34px}

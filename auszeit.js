@@ -70,11 +70,12 @@ const springText=one('.cover .deck').textContent;
 function showSlide(n){
   shown=(n+shots.length)%shots.length;
   shots.forEach((v,i)=>{v.classList.toggle('active',i===shown);controls[i].setAttribute('aria-pressed',i===shown)});
-  one('.cover .deck').textContent=guestExpert(reisen[featured[shown]],0)?springText:'Gemeinsam kochen, in Bewegung kommen und zur Ruhe finden. Was dir guttut, nimmst du mit nach Hause.';
+  const id=highlights[shown];
+  one('.cover .deck').textContent=id==='vietnam'?'In Hội An beginnt der Tag mit Yoga. Abends leuchten die Laternen auf dem Fluss. Dazwischen ist Zeit für dich und deine Fragen.':guestExpert(reisen[id],0)?springText:'Gemeinsam kochen, in Bewegung kommen und zur Ruhe finden. Was dir guttut, nimmst du mit nach Hause.';
   one('#current').textContent='0'+(shown+1);
-  one('#location').href='#reise/'+featured[shown];
-  one('#location span').textContent=['Südthailand','Mallorca','Bali'][shown];
-  one('#coverfilm').dataset.film=['thailand','mallorca','asien'][shown];
+  one('#location').href=reisen[id].seite||'#reise/'+id;
+  one('#location span').textContent=id==='thailand'?'Südthailand':reisen[id].ziel;
+  one('#coverfilm').dataset.film=id==='bali'?'asien':id;
 }
 controls.forEach((btn,i)=>btn.onclick=()=>showSlide(i));
 one('#prev').onclick=()=>showSlide(shown-1);one('#next').onclick=()=>showSlide(shown+1);
@@ -101,7 +102,7 @@ pBack.onclick=()=>moveClips(-1);pNext.onclick=()=>moveClips(1);
 clips.addEventListener('scroll',clipState,{passive:true});new ResizeObserver(clipState).observe(clips);clipState();
 
 const panel=one('#panel'),inside=one('#inside'),player=one('#player'),video=one('video',player);
-const films={thailand:'Südthailand',mallorca:'Mallorca',asien:'Bali und Thailand'};
+const films={thailand:'Südthailand',mallorca:'Mallorca',asien:'Bali und Thailand',vietnam:'Hội An · Vietnam'};
 function openFilm(id){
   one('#filmtitle').textContent=films[id]||team[id.split('-')[1]]?.name||'Bali · Oktober 2026';
   player.classList.toggle('portrait',!Object.hasOwn(films,id));
@@ -220,7 +221,7 @@ function tripPage(id,n){
     <div class="intro">${subhead(country[id]||'In Planung',title)}
       ${timing||`<div class="tripdate">${date(t,n)}</div>`}
       <div class="shortfacts">${phuket?'Geplant in Rawai · Mangosteen Ayurveda &amp; Wellness Resort<br><button id="villaJump" class="textlink">Villa und Resort ansehen ↓</button>':t.naechte}</div>
-      ${expert?'<div class="triphost"><strong>Mit Ron Perduss und '+expert.name+'</strong><p>Achim hat für diese Woche zugesagt und beantwortet vor Ort deine Fragen zur Ernährung.</p></div>':''}
+      ${expert?'<div class="triphost"><strong>Mit Ron Perduss und '+expert.name+'</strong><p>'+(phuket?'Du frühstückst um acht und hast um zehn schon wieder Hunger? Mit Achim kannst du besprechen, was dich morgens länger satt macht.':'Wie viel Eiweiß brauchen deine Muskeln? Im Gespräch mit Achim gehst du durch, was bei dir an einem ganz normalen Tag auf den Tisch kommt.')+'</p></div>':''}
       <p>${desc}</p>
       ${note}
       ${n===0&&['mallorca','bali','thailand'].includes(id)?'<a class="textlink listenlink" href="interesse.html">Auf die Interessentenliste 2027 '+jump+'</a>':''}

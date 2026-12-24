@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://longevityauszeit.de/bilder/hoian/altstadt.jpg">
 <meta property="og:image:alt" content="Gelbe Häuser im Schatten der Bäume in Hội An">
 <link rel="icon" href="sonne.svg" type="image/svg+xml">
-<link rel="stylesheet" href="auszeit.css?v=c0be6a883f">
+<link rel="stylesheet" href="auszeit.css?v=7a76507d03">
 <style>
 body{background:var(--paper)}
 header.wrap,.vnfoot,.navlinks,.vnlinks,.vnhead,.signup{display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -71,6 +71,12 @@ h2 em{color:var(--copper)}
 header.wrap{padding:16px 0;gap:5px}.startvn{width:100%;border-radius:0}.startvn>div{padding:26px var(--gutter) 30px}.startvn h1{font-size:clamp(43px,11.9vw,61px)}.pillars{grid-template-columns:1fr}.startvn .introtext{font-size:16px}.vnlinks{gap:14px 20px}.vnlinks a{font-size:14px}.startvn .status{font-size:13px}.vnfoot{padding-top:25px}.week img{height:67vw}.signup .btn{gap:10px;padding:13px 15px}.navlinks .btn{font-size:13px}}
 @media(max-width:360px){.brand{font-size:21px}.brand .sun{width:30px}.brand small{font-size:10px}.navlinks .btn{padding-inline:10px}.signup{padding:23px}.vnlinks{gap:15px}.vnlinks .btn{padding:10px 13px;gap:8px}}
 @media print{header .navlinks,.vnlinks,.signup,.vnfoot{display:none}body,main,.program,.startvn{background:white!important;color:black!important}.week figure{display:none}.week{display:block}.week li{break-inside:avoid}.startvn p,.startvn h1 em{color:inherit!important}.sides,.program{padding-block:1cm}}
+ .vnfilm{align-self:stretch;position:relative;display:grid;min-width:0}
+.vnfilm .watch{position:absolute;inset:auto 0 0;padding:62px clamp(20px,3vw,40px) 25px;background:linear-gradient(transparent,#051a14df)}
+.vnfilm .watch:hover .round{background:var(--paper);color:var(--ink)}
+.vnfilm .watch:focus-visible{outline-offset:-5px;outline-color:var(--gold)}
+@media(max-width:650px){.vnfilm{width:100%}.vnfilm .watch{padding:42px var(--gutter) 18px}}
+@media print{.vnfilm .watch{display:none}}
 </style>
 </head>
 <body>
@@ -96,7 +102,8 @@ header.wrap{padding:16px 0;gap:5px}.startvn{width:100%;border-radius:0}.startvn>
 <p class="introtext">Was möchtest du mit 75 noch können? Zwischen Yoga am Morgen und einem Spaziergang am Fluss findest du mit Ron Perduss heraus, womit du heute anfangen kannst.</p>
 <div class="vnlinks"><a class="btn gold" href="#wochenplan">Wochenplan <svg class="ic down"><use href="#arrow"/></svg></a><a class="textlink" href="interesse.html">Interesse zeigen <svg class="ic"><use href="#jump"/></svg></a></div>
 <p class="status">7 Nächte · Termin, Unterkunft und Preis offen</p></div>
-<picture><source media="(max-width:650px)" srcset="bilder/hoian/boote.jpg"><img src="bilder/hoian/ufer.jpg" fetchpriority="high" alt="Boote mit bunten Laternen vor den gelben Häusern der Altstadt von Hội An"></picture>
+<section class="vnfilm" aria-label="Reisefilm"><picture><source media="(max-width:650px)" srcset="bilder/hoian/boote.jpg"><img src="bilder/hoian/ufer.jpg" fetchpriority="high" alt="Boote mit bunten Laternen vor den gelben Häusern der Altstadt von Hội An"></picture>
+<a class="watch" id="vnwatch" href="filme/vietnam.mp4"><span class="round"><svg class="ic" aria-hidden="true"><use href="#play"/></svg></span>Vietnam-Film ansehen</a></section>
 </section>
 <section class="wrap sides">
 <p class="label">Vier Säulen für deine Woche</p>
@@ -135,5 +142,22 @@ header.wrap{padding:16px 0;gap:5px}.startvn{width:100%;border-radius:0}.startvn>
 <section class="wrap signup" id="interesse"><div><h2>Wäre Vietnam etwas für dich?</h2><p>Wähle „Vietnam“ in der Interessentenliste. Wir schicken dir einmal per E-Mail den Planungsstand. Das ist unverbindlich.</p></div><a class="btn gold" href="interesse.html">Kostenlos eintragen <svg class="ic"><use href="#arrow"/></svg></a></section>
 </main>
 <div class="wrap vnfoot"><div><a href="/#reisen">Alle Reisen</a><a href="/#anfrage/vietnam/0">Frage an Ron</a></div><div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
-<details><summary>Fotos aus Hội An</summary><p><a rel="noopener noreferrer" href="https://unsplash.com/photos/a-group-of-boats-are-parked-on-the-side-of-a-river-XDBRl4bL_5w">Boote am Fluss · @filipephotographs</a> · <a rel="noopener noreferrer" href="https://unsplash.com/photos/street-in-hoi-an-with-yellow-buildings-jPF2aDOG22Q">Altstadt · @fardevio</a> · <a rel="noopener noreferrer" href="https://unsplash.com/photos/green-vegetable-rows-in-h%E1%BB%99i-an-HeqXGxnsnX4">Garten · @markuswinkler</a> · <a rel="noopener noreferrer" href="https://unsplash.com/photos/colorful-lanterns-hang-from-tree-branches-over-a-calm-river-QVKWGiPeRnU">Laternen · David Tip</a>. Nutzung gemäß <a href="https://unsplash.com/license" rel="noopener noreferrer">Unsplash-Lizenz</a>.</p></details></div>
+<details><summary>Film und Fotos aus Hội An</summary><p>Aufnahmen bei Pexels von <a href="https://www.pexels.com/video/drone-footage-of-hoi-an-4030306/">Nguyễn Đức Quynh</a> und khanhhoangminh (<a href="https://www.pexels.com/video/a-street-in-hoi-an-vietnam-15815622/">Altstadt</a>, <a href="https://www.pexels.com/video/lantern-festival-with-boats-on-a-river-at-night-12742204/">Laternenboote</a>, <a href="https://www.pexels.com/video/boating-on-river-at-night-13940556/">Abend am Fluss</a>, <a href="https://www.pexels.com/video/boats-on-river-in-town-at-night-13933942/">Flussfahrt</a>). Laternen im Film von <a href="https://unsplash.com/photos/lanterns-with-beautiful-patterns-illuminate-the-night-Syy0tXwQkFk">@kevin_charit</a> auf Unsplash.</p><p><a rel="noopener noreferrer" href="https://unsplash.com/photos/a-group-of-boats-are-parked-on-the-side-of-a-river-XDBRl4bL_5w">Boote am Fluss · @filipephotographs</a> · <a rel="noopener noreferrer" href="https://unsplash.com/photos/street-in-hoi-an-with-yellow-buildings-jPF2aDOG22Q">Altstadt · @fardevio</a> · <a rel="noopener noreferrer" href="https://unsplash.com/photos/green-vegetable-rows-in-h%E1%BB%99i-an-HeqXGxnsnX4">Garten · @markuswinkler</a> · <a rel="noopener noreferrer" href="https://unsplash.com/photos/colorful-lanterns-hang-from-tree-branches-over-a-calm-river-QVKWGiPeRnU">Laternen · David Tip</a>. Nutzung gemäß <a href="https://unsplash.com/license" rel="noopener noreferrer">Unsplash-Lizenz</a>.</p></details></div>
+<dialog id="player" aria-labelledby="filmtitle">
+  <div><h2 id="filmtitle">Hội An · Vietnam</h2><button class="round" id="filmclose" aria-label="Film schließen"><svg class="ic"><use href="#x"/></svg></button></div>
+  <video controls playsinline preload="none"></video>
+</dialog>
+<script>
+const film=document.querySelector('#player'), video=film.querySelector('video');
+document.querySelector('#vnwatch').addEventListener('click',function(e){
+  if(!film.showModal||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  video.src=this.href;
+  film.showModal();
+  video.play().catch(()=>{});
+});
+document.querySelector('#filmclose').onclick=()=>film.close();
+film.addEventListener('click',e=>{if(e.target===film)film.close()});
+film.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load()});
+</script>
 </body></html>
