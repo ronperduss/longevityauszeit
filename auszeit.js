@@ -5,6 +5,7 @@ const icon=(name,dir='')=>'<svg aria-hidden="true" class="ic '+dir+'"><use href=
 const right=icon('arrow'),jump=icon('jump'),play='<span class="round">'+icon('play')+'</span>';
 const fwd='<span class="round">'+jump+'</span>';
 const pics={
+  vietnam:['hoian/boote','Laternenboote am Ufer der Altstadt von Hội An','Hội An · Zwischen Kräutergärten und Altstadt entwirfst du deinen Plan für die ersten 28 Tage zu Hause.'],
   adhs:['ostsee-gras','Dünengras vor der Ostsee','Mecklenburg-Vorpommern · Geplantes Retreat für Erwachsene mit ADHS.'],
   thailand:['thailand-big-buddha','Ein Morgen auf Phuket','Yoga in Rawai und ein gemeinsamer Thai-Kochkurs am Sonntag.'],
   mallorca:['bewegung-mallorca-deia','Im Hinterland von Mallorca','Wandern, auf dem Markt einkaufen und unter Olivenbäumen essen.'],
@@ -20,7 +21,8 @@ const pics={
   fasten:['fasten-tee','Tee in den Bergen','Eine Woche begleitet fasten.']
 };
 const featured=['thailand','mallorca','bali'];
-const order=[...featured,'adhs','kueche','ungarn','neustart','mitte','essen','schlaf','atem','sardinien','fasten'];
+const highlights=[...featured,'vietnam'];
+const order=[...highlights,'adhs','kueche','ungarn','neustart','mitte','essen','schlaf','atem','sardinien','fasten'];
 const tripURL=(id,n)=>reisen[id].seite||'#reise/'+id+'/'+n;
 const date=(t,i=0)=>t.termine[i].replace(' bis ','–');
 // Zusagen beziehen sich auf einen einzelnen Reisetermin.
@@ -38,7 +40,7 @@ function card(id,n=0){
     <p>${copy}</p><div class="meta"><span>${t.naechte}</span><strong>${cost(t,n)}</strong></div>
   </a>`;
 }
-one('#auswahl').innerHTML=featured.map(id=>card(id)).join('');
+one('#auswahl').innerHTML=highlights.map(id=>card(id)).join('');
 const nav=one('#nav'),burger=one('#hamburger'),drop=one('#reisenMenu'),links=one('#reisenLinks'),header=one('#kopf');
 function headTone(){header.classList.toggle('scrolled',window.scrollY>35)}
 headTone();window.addEventListener('scroll',headTone,{passive:true});
@@ -82,11 +84,11 @@ one('.cover').addEventListener('touchend',e=>{if(!start)return;const x=e.changed
 
 // Wünsche sind redaktionell den Inhalten der jeweiligen Woche zugeordnet.
 const wishes={
-  bewegen:['Mehr Bewegung im Alltag',{mallorca:'Eine Yogafolge für den Morgen und ein Training ohne Studio.',bali:'Zwei Fitness-Checks und ein persönlicher Plan zum Weiterüben.',thailand:'Vier Yogamorgen und ein eigener Plan für die nächsten 30 Tage.',atem:'Eine eigene Übungsfolge mit Yoga und Atemtechniken.'}],
-  essen:['Neue Ideen für meine Küche',{kueche:'Ein Rezeptheft mit den Gerichten, die du selbst gekocht hast.',mallorca:'Auf dem Markt einkaufen und das Gemüse gemeinsam zubereiten.',thailand:'Thai-Kochkurs am Sonntag und Rezepte zum Mitnehmen.',essen:'Ein Wochenplan mit Einkaufsliste und ein genauer Blick aufs Etikett.',sardinien:'Mit den Menschen im Dorf kochen und Rezepte mitnehmen.'}],
-  ruhe:['Besser schlafen und abschalten',{schlaf:'Eine Abendroutine und Ideen für dein Schlafzimmer.',ungarn:'Eine ruhige Woche mit Thermalwasser in Hévíz.',atem:'Zwei Yoga-Einheiten am Tag, Atem und Meditation.',thailand:'Meditation am Morgen und ein ganzer freier Tag für dich.'}],
-  anfang:['Klarheit für den nächsten Schritt',{adhs:'Mit ADHS im Alltag umgehen und einen konkreten ersten Schritt ausprobieren.',neustart:'Ein persönliches Gespräch und drei erste Schritte für die nächsten 90 Tage.',mitte:'Wechseljahre, Krafttraining und Zeit für deine Fragen.',bali:'Einzelgespräche und ein konkreter Plan für zu Hause.'}],
-  wissen:['Meine Gesundheit besser verstehen',{adhs:'ADHS im Erwachsenenalter verstehen und Fragen anonym stellen.',mitte:'Eine Woche rund um Wechseljahre, Knochen, Muskeln und Schlaf.',schlaf:'Lerne deine innere Uhr kennen und entwickle deine Abendroutine.',thailand:'Vorträge zu Ernährung und Medizin und ein Begleitheft für zu Hause.',essen:'Finde heraus, was in deiner Einkaufstasche landet.'}]
+  bewegen:['Mehr Bewegung im Alltag',{vietnam:'Zwei Bewegungschecks und Krafttraining in Hội An.',mallorca:'Eine Yogafolge für den Morgen und ein Training ohne Studio.',bali:'Zwei Fitness-Checks und ein persönlicher Plan zum Weiterüben.',thailand:'Vier Yogamorgen und ein eigener Plan für die nächsten 30 Tage.',atem:'Eine eigene Übungsfolge mit Yoga und Atemtechniken.'}],
+  essen:['Neue Ideen für meine Küche',{vietnam:'Kräuter in Hội An kennenlernen, auf dem Markt einkaufen und gemeinsam kochen.',kueche:'Ein Rezeptheft mit den Gerichten, die du selbst gekocht hast.',mallorca:'Auf dem Markt einkaufen und das Gemüse gemeinsam zubereiten.',thailand:'Thai-Kochkurs am Sonntag und Rezepte zum Mitnehmen.',essen:'Ein Wochenplan mit Einkaufsliste und ein genauer Blick aufs Etikett.',sardinien:'Mit den Menschen im Dorf kochen und Rezepte mitnehmen.'}],
+  ruhe:['Besser schlafen und abschalten',{vietnam:'Freiwilliges Yoga und ein Tag ganz für dich in Hội An.',schlaf:'Eine Abendroutine und Ideen für dein Schlafzimmer.',ungarn:'Eine ruhige Woche mit Thermalwasser in Hévíz.',atem:'Zwei Yoga-Einheiten am Tag, Atem und Meditation.',thailand:'Meditation am Morgen und ein ganzer freier Tag für dich.'}],
+  anfang:['Klarheit für den nächsten Schritt',{vietnam:'Vertrauliches Einzelcoaching und ein Plan für die ersten 28 Tage zu Hause.',adhs:'Mit ADHS im Alltag umgehen und einen konkreten ersten Schritt ausprobieren.',neustart:'Ein persönliches Gespräch und drei erste Schritte für die nächsten 90 Tage.',mitte:'Wechseljahre, Krafttraining und Zeit für deine Fragen.',bali:'Einzelgespräche und ein konkreter Plan für zu Hause.'}],
+  wissen:['Meine Gesundheit besser verstehen',{vietnam:'In Hội An einen Beispielbefund im ärztlichen Online-Workshop lesen.',adhs:'ADHS im Erwachsenenalter verstehen und Fragen anonym stellen.',mitte:'Eine Woche rund um Wechseljahre, Knochen, Muskeln und Schlaf.',schlaf:'Lerne deine innere Uhr kennen und entwickle deine Abendroutine.',thailand:'Vorträge zu Ernährung und Medizin und ein Begleitheft für zu Hause.',essen:'Finde heraus, was in deiner Einkaufstasche landet.'}]
 };
 one('#wishes').innerHTML=Object.entries(wishes).map(([id,[label]])=>`<a href="#katalog/${id}">${label}${right}</a>`).join('');
 const fold=(title,text,cl='')=>`<details class="${cl}"><summary>${title}${icon('plus')}</summary>${text}</details>`;
@@ -145,13 +147,13 @@ function buildCatalog(key,year){
   }
   wish.onchange=y.onchange=()=>filter(true);filter(false);
 }
-const timeline=[['mallorca',0],['thailand',0],['adhs',0],['bali',0],['kueche',0],['ungarn',0],['neustart',0],['mitte',0],['thailand',1],['essen',0],['bali',1],['kueche',1],['schlaf',0],['fasten',0],['atem',0],['sardinien',0]];
+const timeline=[['mallorca',0],['thailand',0],['adhs',0],['bali',0],['vietnam',0],['kueche',0],['ungarn',0],['neustart',0],['mitte',0],['thailand',1],['essen',0],['bali',1],['kueche',1],['schlaf',0],['fasten',0],['atem',0],['sardinien',0]];
 const tentative=(id,n)=>Boolean(reisen[id].grob||reisen[id].spaeter||(id==='thailand'&&Number(n)>0));
 function calendar(){
   inside.innerHTML=`<div class="page calendar">${subhead('Alle Termine','Der <em>Reisekalender.</em>')}
   <p>Wähle einen Termin für den Wochenplan und die Kosten. Bei einer Vormerkung melden wir uns, sobald die Details feststehen.</p>
   ${years.map(y=>`<h3>${y}${y==='2029'?' · Ausblick':''}</h3>`+timeline.filter(([id,n])=>reisen[id].termine[n].includes(y)).map(([id,n])=>{
-    const t=reisen[id];return `<a href="${tripURL(id,n)}"><span>${date(t,n)}</span><b>${t.ziel}${withExpert(t,n)?'<span class="hostline">'+withExpert(t,n)+'</span>':''}</b><small>${tentative(id,n)?'Vormerken':'Anfragen'}</small>${jump}</a>`;
+    const t=reisen[id];return `<a href="${tripURL(id,n)}"><span>${date(t,n)}</span><b>${id==='vietnam'?'Vietnam · Hội An':t.ziel}${withExpert(t,n)?'<span class="hostline">'+withExpert(t,n)+'</span>':''}</b><small>${tentative(id,n)?'Vormerken':'Anfragen'}</small>${jump}</a>`;
   }).join('')).join('')}</div>`;
 }
 
@@ -271,11 +273,11 @@ function hotels(){
     <a class="btn solid" href="mailto:ron@perduss.media?subject=Longevity%20im%20Hotel">ron@perduss.media ${jump}</a></div>`;
 }
 function request(id,n){
-  const optionsTrip=options([['','Noch offen'],...order.map(k=>[k,k==='adhs'?'Mecklenburg-Vorpommern · September':reisen[k].ziel])],id);
+  const optionsTrip=options([['','Noch offen'],...order.map(k=>[k,k==='adhs'?'Mecklenburg-Vorpommern · September':k==='vietnam'?'Vietnam · Hội An':reisen[k].ziel])],id);
   inside.innerHTML=`<div class="page request">
     ${subhead('Kontakt mit Ron','Erzähl uns von <em>deiner Reise.</em>')}
     <p>Wir lernen uns in Ruhe kennen und schauen gemeinsam, ob die Woche zu dir passt. Deine Anfrage ist unverbindlich.</p>
-    ${!id||(n===0&&['mallorca','bali','thailand'].includes(id))?'<a class="textlink listenlink" href="interesse.html">Nur Infos für 2027? Zur Interessentenliste '+jump+'</a>':''}
+    ${!id||(n===0&&highlights.includes(id))?'<a class="textlink listenlink" href="interesse.html">Nur Infos für 2027? Zur Interessentenliste '+jump+'</a>':''}
     <form id="mailform" method="dialog">
       <div class="fields">
         <label>Wohin?<select id="target">${optionsTrip}</select></label>

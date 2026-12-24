@@ -1,5 +1,14 @@
 const auszeit = {
   "reisen": {
+    "vietnam": {
+      "ziel": "Vietnam",
+      "ort": "Hội An",
+      "naechte": "7 Nächte",
+      "preis": "folgt",
+      "termine": ["2027 · Termin offen"],
+      "grob": true,
+      "seite": "vietnam.html"
+    },
     "adhs": {
       "ziel": "ADHS – und jetzt?",
       "ort": "Mecklenburg-Vorpommern",
