@@ -60,7 +60,7 @@ body.loaded main.wrap{display:block;margin-top:0}
 <p class="lead">Wähle ein oder mehrere Ziele. Wir schicken dir einmal per E-Mail den aktuellen Stand. Kostenlos und ohne Buchung.</p>
 <dl class="places">
 <div><dt>Mallorca</dt><dd>24. April – 1. Mai · geplant</dd></div>
-<div><dt>Bali</dt><dd>Oktober · geplant</dd></div>
+<div><dt>Bali</dt><dd>25. Okt. – 1. Nov. · geplant</dd></div>
 <div><dt>Vietnam</dt><dd>Hội An · Termin offen<br><a style="text-decoration:underline;text-underline-offset:.2em" href="vietnam.html#wochenplan">Zum Wochenplan</a></dd></div>
 <div><dt>Phuket</dt><dd>4. – 11. Mai · geplant</dd></div>
 </dl>
@@ -92,4 +92,8 @@ document.getElementById('openForm').addEventListener('click',function(event){
   window.scrollTo(0,0);
 });
 </script>
-</body></html>
+<script>if(location.hash==='#bali'){
+document.querySelector('#offer h1').innerHTML='Mit nach <em>Bali?</em>';
+document.querySelector('#offer .lead').textContent='Wähle im Formular Bali. Sobald Termin und Preise feststehen, bekommst du einmal eine E-Mail. Kostenlos und ohne Buchung.';
+const l=document.querySelector('.places'); l.prepend(l.children[1]); l.firstElementChild.querySelector('dd').textContent='25. Oktober – 1. November 2027 · geplant'; Array.from(l.children).slice(1).forEach(x=>x.hidden=true);
+}</script></body></html>

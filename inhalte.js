@@ -116,22 +116,17 @@ const auszeit = {
     "bali": {
       "titel": "Bali im Oktober",
       "grob": true,
-      "unter": "Yoga, Bewegung und balinesische Rituale rund um Canggu",
+      "unter": "Yoga am Morgen, Zeit für dich und ein Plan für zu Hause",
       "ort": "Bali",
-      "ort_lang": "Rund um Canggu auf Bali. Die Unterkunft für Oktober 2027 ist angefragt.",
+      "ort_lang": "Wir planen die Woche rund um Canggu. Sobald das Haus feststeht, zeigen wir dir die Zimmer und nennen die Preise.",
       "naechte": "7 Nächte",
-      "preis": "1.390 €",
+      "preis": "folgt",
       "gastgeber": [
-        "ron",
-        "stefan",
-        "danny",
-        "tatjana",
-        "volker",
-        "delia"
+        "ron"
       ],
-      "fuer": "Im Oktober 2027 geht es wieder nach Bali. Die genauen Reisetage und das Hotel bestätigen wir dir, sobald sie feststehen. Bewegung, Ernährung, Mindset und Medizin in einer Woche, dazu die Wasserzeremonie Melukat und ein Vormittag bei SOS Bali.",
-      "mit": "Deinen persönlichen Plan für zu Hause und zwei Fitness-Checks im Vergleich, zu Beginn und am Ende der Woche.",
-      "rhythmus": "Jeder Morgen beginnt mit Meditation und Yoga. Mittags ist Pause. Abends essen wir zusammen.",
+      "fuer": "Was würdest du gern an einem ganz normalen Montag anders machen? Auf Bali hast du eine Woche Zeit, es auszuprobieren. Morgens kannst du mit Yoga starten. Im Einzelcoaching geht es um das, was dich gerade beschäftigt. Dazu kommen Bewegung, Ernährung und Zeit für deine medizinischen Fragen.",
+      "mit": "Am letzten Tag hältst du fest, was du in den ersten vier Wochen zu Hause ausprobieren willst. Beim zweiten Fitness-Check vergleichst du deine Erfahrungen mit dem Start der Woche.",
+      "rhythmus": "So könnte deine Woche mit Ron aussehen. Jeden Morgen gibt es freiwilliges Yoga. Nach dem Mittagessen hast du Zeit für dich. Die einzelnen Termine stimmen wir noch ab.",
       "tage": [
         [
           "Tag 1",
@@ -149,25 +144,25 @@ const auszeit = {
           "Tag 3",
           "Segen",
           "Wasserzeremonie Melukat",
-          "Vortrag Ernährung"
+          "Ernährung im Alltag und deine Fragen dazu"
         ],
         [
           "Tag 4",
           "Geben",
-          "Du kochst mit SOS Bali für Menschen in Not",
+          "Geplant ist ein Vormittag in der Küche von SOS Bali",
           "Mittagessen in der Stadt"
         ],
         [
           "Tag 5",
-          "Selbst machen",
-          "Kochkurs und Workshop",
+          "Dein Thema",
+          "Zeit für Einzelgespräche, etwa über eine Veränderung, die dir bevorsteht",
           "Freier Nachmittag"
         ],
         [
           "Tag 6",
-          "Kraft und Kälte",
-          "Training, wer mag, steigt ins Eisbad",
-          "Vortrag Medizin"
+          "Gesundheit verstehen",
+          "Krafttraining mit dem eigenen Körpergewicht",
+          "Online-Gespräch zur Vorsorge mit Zeit für Fragen"
         ],
         [
           "Tag 7",
@@ -183,19 +178,18 @@ const auszeit = {
         ]
       ],
       "drin": [
-        "Alle Einheiten mit Yoga, Meditation und Training",
-        "Fitness-Check zu Beginn und am Ende der Woche, eine sportliche Einschätzung, keine ärztliche Untersuchung",
-        "Vorträge zu Ernährung und Medizin",
-        "Coaching-Gespräche unter vier Augen, nach Anmeldung vor Ort",
-        "Gemeinsame Mahlzeiten laut Wochenplan",
-        "Alle Ausflüge und Workshops laut Wochenplan"
+        "Tägliches Yoga, Meditation und Training",
+        "Zwei sportliche Fitness-Checks",
+        "Workshops zu Ernährung und Medizin",
+        "Vertrauliches Einzelcoaching nach Anmeldung",
+        "Geplante Ausflüge und gemeinsame Mahlzeiten laut endgültigem Programm"
       ],
       "nicht": [
-        "Dein Zimmer, den Preis für Oktober 2027 nennen wir dir mit den genauen Daten",
-        "Anreise und Flug",
-        "Versicherungen"
+        "Dein Zimmer und die private Verlängerungswoche",
+        "Flug, Anreise und Transfers",
+        "Versicherungen und persönliche Ausgaben"
       ],
-      "zimmer": "Die Unterkunft soll direkt beim Hotel gebucht werden. Haus und Zimmerpreis geben wir zusammen mit den Reisetagen bekannt.",
+      "zimmer": "Zimmer, Flug und Anreise zahlst du separat. Wenn du nach dem Retreat länger bleiben möchtest, kannst du vom 1. bis 8. November privat verlängern. Wir fragen gerade bei Hotels in Ubud, Canggu und Sanur nach Sonderpreisen. Die zweite Woche buchst du selbst und gestaltest sie frei.",
       "themen": [
         "Bewegung",
         "Ernährung",
@@ -204,7 +198,7 @@ const auszeit = {
       ],
       "ziel": "Bali",
       "termine": [
-        "Oktober 2027",
+        "25. Oktober bis 1. November 2027",
         "Oktober 2028"
       ]
     },
