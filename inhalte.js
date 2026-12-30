@@ -120,9 +120,11 @@ const auszeit = {
       "ort": "Bali",
       "ort_lang": "Wir planen die Woche rund um Canggu. Sobald das Haus feststeht, zeigen wir dir die Zimmer und nennen die Preise.",
       "naechte": "7 Nächte",
-      "preis": "folgt",
+      "preis": "1.390 €",
       "gastgeber": [
-        "ron"
+        "ron",
+        "stefan",
+        "tatjana"
       ],
       "fuer": "Was würdest du gern an einem ganz normalen Montag anders machen? Auf Bali hast du eine Woche Zeit, es auszuprobieren. Morgens kannst du mit Yoga starten. Im Einzelcoaching geht es um das, was dich gerade beschäftigt. Dazu kommen Bewegung, Ernährung und Zeit für deine medizinischen Fragen.",
       "mit": "Am letzten Tag hältst du fest, was du in den ersten vier Wochen zu Hause ausprobieren willst. Beim zweiten Fitness-Check vergleichst du deine Erfahrungen mit dem Start der Woche.",
